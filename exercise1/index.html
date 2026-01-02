@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Texts, Links and Lists</title>
+</head>
+
+<body>
+  <header>
+    <h1 id="top">Welcome to an introduction to texts, links and lists</h1>
+    <p>
+      This page demonstrates basic HTML elements: headings, paragraphs, links, images, and lists.
+    </p>
+  </header>
+
+  <main>
+    <!-- Headings (h1-h6) -->
+    <section aria-labelledby="headings">
+      <h2 id="headings">Headings</h2>
+      <p>Below you can see headings from <strong>h1</strong> to <strong>h6</strong>.</p>
+
+      <h3>Heading level 3</h3>
+      <h4>Heading level 4</h4>
+      <h5>Heading level 5</h5>
+      <h6>Heading level 6</h6>
+    </section>
+
+    <!-- Paragraphs -->
+    <section aria-labelledby="paragraphs">
+      <h2 id="paragraphs">Paragraphs</h2>
+      <p>This is a normal paragraph.</p>
+      <p>This is a second paragraph to fulfill the exercise requirements.</p>
+      <p>This is a third paragraph. Clear text structure improves readability.</p>
+    </section>
+
+    <!-- Links -->
+    <section aria-labelledby="links">
+      <h2 id="links">Links: external + internal (anchor)</h2>
+
+      <p>
+        External link:
+        <a href="https://search.brave.com/images?q=URL+components"
+           target="_blank"
+           rel="noopener noreferrer">
+          Components of a URL (external link)
+        </a>
+      </p>
+
+      <p>
+        Anchor link (jump within the page):
+        <a href="#lists">Jump to the lists section</a>
+      </p>
+
+      <p>
+        Optional internal file link (opens a local image file if it exists in the same folder):
+        <a href="MailChimp_Blog_Post_-17_graphic_-3-01.webp" target="_blank" rel="noopener noreferrer">
+          Open local image file (internal file link)
+        </a>
+      </p>
+    </section>
+
+    <!-- Image -->
+    <section aria-labelledby="image">
+      <h2 id="image">Image</h2>
+      <p>If you have the file locally, this image will display:</p>
+
+      <img
+        src="MailChimp_Blog_Post_-17_graphic_-3-01.webp"
+        alt="Graphic about URL components (example image for the exercise)"
+        width="480"
+      />
+    </section>
+
+    <!-- Lists -->
+    <section id="lists" aria-labelledby="lists-title">
+      <h2 id="lists-title">Lists</h2>
+
+      <h3>Ordered List</h3>
+      <ol>
+        <li>This is a list item</li>
+        <li>Another one</li>
+        <li>And another</li>
+      </ol>
+
+      <h3>Unordered List (with nested list)</h3>
+      <ul>
+        <li>Different list, same thing</li>
+        <li>Many list items</li>
+
+        <li>
+          And more (nested list inside this item)
+          <ul>
+            <li>A list in a list</li>
+            <li>Fun</li>
+            <li>And a last one</li>
+          </ul>
+        </li>
+
+        <li>And more...</li>
+        <li>And one last one</li>
+      </ul>
+
+      <p><a href="#top">Back to top</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Exercise page — validate with W3C Markup Validator.</p>
+  </footer>
+</body>
+</html>
