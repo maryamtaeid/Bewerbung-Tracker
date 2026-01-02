@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Fieldset, Legend und Progress in Formularen</title>
+</head>
+<body>
+
+<form>
+    <!-- Fieldset für persönliche Informationen -->
+    <fieldset>
+        <!-- Legend für den Fieldset -->
+        <legend>Persönliche Informationen</legend>
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br>
+
+        <label for="email">E-Mail:</label>
+        <input type="email" id="email" name="email"><br>
+    </fieldset>
+
+    <!-- Fieldset für Zahlungsinformationen -->
+    <fieldset>
+        <legend>Zahlungsinformationen</legend>
+
+        <label for="card">Kreditkartennummer:</label>
+        <input type="text" id="card" name="card"><br>
+    </fieldset>
+
+    <!-- Progress-Element -->
+    <label for="progress">Fortschritt:</label>
+    <progress id="progress" value="0" max="100"></progress><br>
+
+    <!-- Submit-Button -->
+    <input type="submit" value="Absenden">
+</form>
+
+</body>
+</html>
+
