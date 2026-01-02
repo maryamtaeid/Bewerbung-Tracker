@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 16px;
+  background: #f7f7f7;
+}
+
+/* Table styles */
+.table-wrap {
+  overflow-x: auto; /* responsive table */
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px; /* helps on small screens with horizontal scroll */
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+th, td {
+  border: 1px solid #222;
+  padding: 10px;
+  text-align: center;
+}
+
+/* add colors as required by exercise */
+th {
+  background: #333;
+  color: #fff;
+}
+
+tbody tr:nth-child(even) {
+  background: #efefef;
+}
+
+/* Text blocks */
+.note {
+  margin: 10px 0 20px;
+  max-width: 75ch;
+}
+
+/* Div container styles */
+.container {
+  display: flex;
+  gap: 10px;
+}
+
+.box {
+  flex: 1;
+  border: 1px solid #222;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.box1 { background-color: lightblue; }
+.box2 { background-color: lightgreen; }
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column; /* boxes stack on small screens */
+  }
+
+  body {
+    padding: 12px;
+  }
+}
