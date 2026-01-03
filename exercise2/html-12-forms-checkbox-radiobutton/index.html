@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Verschiedene Eingabeformulare</title>
+</head>
+<body>
+<h1>Formular mit verschiedenen Eingabetypen</h1>
+
+<form action="/submit" method="post">
+    <!-- Textfeld: Eingabe des Benutzernamens -->
+    <label for="username">Benutzername:</label>
+    <input type="text" id="username" name="username" required>
+    <br>
+
+    <!-- Passwortfeld: Eingabe des Passworts -->
+    <label for="password">Passwort:</label>
+    <input type="password" id="password" name="password" required>
+    <br>
+
+    <!-- Checkboxen: Mehrere Interessen können ausgewählt werden -->
+    <p>Interessen:</p>
+    <input type="checkbox" id="music" name="interests" value="Musik">
+    <label for="music">Musik</label>
+    <input type="checkbox" id="sport" name="interests" value="Sport">
+    <label for="sport">Sport</label>
+    <br>
+
+    <!-- Radio-Buttons: Nur eine Option für das Geschlecht kann ausgewählt werden -->
+    <p>Geschlecht:</p>
+    <input type="radio" id="male" name="gender" value="männlich">
+    <label for="male">Männlich</label>
+    <input type="radio" id="female" name="gender" value="weiblich">
+    <label for="female">Weiblich</label>
+    <br>
+
+    <!-- Submit-Button: Formular wird abgeschickt -->
+    <input type="submit" value="Absenden">
+</form>
+
+<!-- Hinweis zum Unterschied zwischen Checkboxen und Radio-Buttons -->
+<p><strong>Hinweis:</strong> Checkboxen erlauben mehrere Auswahlen, während Radio-Buttons nur eine Auswahl erlauben.</p>
+</body>
+</html>
