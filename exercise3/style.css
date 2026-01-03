@@ -1,0 +1,13 @@
+body {
+  background-color: white;
+  font-size: 1.5em;
+}
+
+input {
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin: 6px 6px 18px;
+}
