@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Progress in Form</title>
+</head>
+<body>
+<progress id="formProgress" max="3" value="0"></progress>
+<form id="multiStepForm">
+    <div id="step1">
+        <!-- Step 1 Content -->
+        <input type="text" placeholder="Name">
+        <button id="toStep2">Weiter</button>
+    </div>
+    <div id="step2" style="display:none;">
+        <!-- Step 2 Content -->
+        <input type="email" placeholder="Email">
+        <button id="toStep3">Weiter</button>
+    </div>
+    <div id="step3" style="display:none;">
+        <!-- Step 3 Content -->
+        <input type="password" placeholder="Password">
+        <button id="submitForm">Absenden</button>
+    </div>
+</form>
+<script src="progress_form.js"></script>
+</body>
+</html>

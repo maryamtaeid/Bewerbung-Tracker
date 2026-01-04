@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formularvalidierung</title>
+
+  <style>
+    .error { color: red; display: none; margin-left: 8px; }
+    input[aria-invalid="true"] { outline: 2px solid red; }
+  </style>
+</head>
+<body>
+
+  <form id="myForm" novalidate>
+    <label for="username">Benutzername:</label>
+    <input type="text" id="username" name="username" required />
+    <span id="usernameError" class="error" role="alert">Bitte Benutzernamen eingeben.</span>
+
+    <br /><br />
+
+    <label for="password">Passwort:</label>
+    <input type="password" id="password" name="password" required />
+    <span id="passwordError" class="error" role="alert">Bitte Passwort eingeben.</span>
+
+    <br /><br />
+
+    <button type="submit">Einreichen</button>
+  </form>
+
+  <script src="validation.js" defer></script>
+</body>
+</html>

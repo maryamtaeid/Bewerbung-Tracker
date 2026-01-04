@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operatoren in JavaScript</title>
+</head>
+<body>
+  <h1>JavaScript Operatoren</h1>
+
+  <script>
+    // Arithmetische Operatoren
+    let a = 10;
+    let b = 20;
+
+    console.log("Arithmetische Operatoren:");
+    console.log(a + b);  // Addition: 30
+    console.log(a - b);  // Subtraktion: -10
+    console.log(a * b);  // Multiplikation: 200
+    console.log(a / b);  // Division: 0.5
+    console.log(a % b);  // Modulus: 10
+
+    // Vergleichsoperatoren
+    console.log("Vergleichsoperatoren:");
+    console.log(a == b);   // false
+    console.log(a === b);  // false
+    console.log(a != b);   // true
+    console.log(a !== b);  // true
+    console.log(a < b);    // true
+    console.log(a > b);    // false
+    console.log(a <= b);   // true
+    console.log(a >= b);   // false
+
+    // Unterschied zwischen == und ===
+    console.log("== vs === Beispiel:");
+    console.log(5 == "5");    // true (loose equality, type coercion)
+    console.log(5 === "5");   // false (strict equality, no coercion)
+
+    // Logische Operatoren
+    let x = true;
+    let y = false;
+
+    console.log("Logische Operatoren:");
+    console.log(x && y);  // false
+    console.log(x || y);  // true
+    console.log(!x);      // false
+
+    // Zuweisungsoperatoren
+    console.log("Zuweisungsoperatoren:");
+    let c = a + b; // 30
+    c += a;        // 40
+    console.log(c);
+
+    c -= a;        // 30
+    console.log(c);
+
+    c *= a;        // 300
+    console.log(c);
+
+    c /= a;        // 30
+    console.log(c);
+  </script>
+</body>
+</html>
