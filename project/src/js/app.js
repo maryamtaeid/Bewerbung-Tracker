@@ -4,7 +4,7 @@ import { renderApps } from "./ui.js";
 
 function createAppFromForm(form) {
   return {
-    id: form.appId.value.trim(), // if empty -> new, if filled -> edit
+    id: form.appId.value.trim(),           // empty => add, filled => edit
     company: form.company.value.trim(),
     position: form.position.value.trim(),
     location: form.location.value.trim(),
@@ -17,8 +17,8 @@ function createAppFromForm(form) {
 
 function fillForm(form, app) {
   form.appId.value = app.id;
-  form.company.value = app.company;
-  form.position.value = app.position;
+  form.company.value = app.company || "";
+  form.position.value = app.position || "";
   form.location.value = app.location || "";
   form.appliedDate.value = app.appliedDate || "";
   form.status.value = app.status || "sent";
@@ -27,13 +27,27 @@ function fillForm(form, app) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("applicationForm");
+  // Elements
   const list = document.getElementById("applicationsList");
   const searchInput = document.getElementById("search");
   const filterStatus = document.getElementById("filterStatus");
 
+  // Modal elements
+  const modal = document.getElementById("appModal");
+  const openAddBtn = document.getElementById("openAddBtn");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  const cancelBtn = document.getElementById("cancelBtn");
+  const backdrop = document.getElementById("modalCloseBackdrop");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalHint = document.getElementById("modalHint");
+
+  // Form
+  const form = document.getElementById("applicationForm");
+
+  // Data
   let apps = loadApps();
 
+  // Helpers
   function getVisibleApps() {
     const q = searchInput.value.trim().toLowerCase();
     const status = filterStatus.value;
@@ -53,13 +67,45 @@ document.addEventListener("DOMContentLoaded", () => {
     renderApps(getVisibleApps());
   }
 
+  function openModal(mode) {
+    modal.hidden = false;
+
+    if (mode === "edit") {
+      modalTitle.textContent = "Edit application";
+      modalHint.textContent = "Edit the fields and click Save.";
+    } else {
+      modalTitle.textContent = "Add application";
+      modalHint.textContent = "Fill the form and click Save.";
+    }
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    form.reset();
+    form.appId.value = "";
+    modalHint.textContent = "";
+  }
+
+  // Initial render
   refresh();
 
-  // search + filter
+  // Search + filter
   searchInput.addEventListener("input", refresh);
   filterStatus.addEventListener("change", refresh);
 
-  // add OR edit
+  // Open Add modal
+  openAddBtn.addEventListener("click", () => {
+    form.appId.value = "";
+    form.reset();
+    openModal("add");
+  });
+
+  // Close modal actions
+  closeModalBtn.addEventListener("click", closeModal);
+  cancelBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", closeModal);
+
+  // Save (Add or Edit)
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -71,32 +117,24 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // EDIT MODE (appId filled)
+    // EDIT
     if (appData.id !== "") {
       apps = apps.map((a) => (a.id === appData.id ? appData : a));
       saveApps(apps);
       refresh();
-      form.reset();
-      form.appId.value = ""; // back to add mode
+      closeModal();
       return;
     }
 
-    // ADD MODE (appId empty)
+    // ADD
     appData.id = Date.now().toString();
     apps.unshift(appData);
     saveApps(apps);
     refresh();
-    form.reset();
+    closeModal();
   });
 
-  // reset button should also clear edit mode
-  form.addEventListener("reset", () => {
-    setTimeout(() => {
-      form.appId.value = "";
-    }, 0);
-  });
-
-  // delete + edit buttons (event delegation)
+  // Edit / Delete buttons (Event Delegation)
   list.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
@@ -118,8 +156,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!appToEdit) return;
 
       fillForm(form, appToEdit);
-      // optional: scroll to form
-      document.getElementById("add").scrollIntoView({ behavior: "smooth" });
+      openModal("edit");
     }
   });
+
+  // Year
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 });

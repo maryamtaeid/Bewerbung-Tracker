@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bewerbung Tracker</title>
 
-  <!-- CSS -->
   <link rel="stylesheet" href="../css/styles.css" />
 </head>
 
@@ -22,154 +21,60 @@
 
       <nav class="top-nav" aria-label="Main navigation">
         <a class="top-nav__link" href="#dashboard">Dashboard</a>
-        <a class="top-nav__link" href="#add">Add</a>
         <a class="top-nav__link" href="#help">Help</a>
       </nav>
+
+      <!-- Add button -->
+      <button class="btn btn--primary" id="openAddBtn" type="button">
+        + Add Application
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="layout" id="dashboard">
-      <!-- LEFT: FORM -->
-      <section class="panel" id="add" aria-labelledby="formTitle">
-        <header class="panel__header">
-          <h2 class="panel__title" id="formTitle">Add a new application</h2>
-        </header>
+  <main class="container" id="dashboard">
+    <!-- RIGHT: LIST + FILTERS -->
+    <section class="panel" aria-labelledby="listTitle">
+      <header class="panel__header">
+        <h2 class="panel__title" id="listTitle">Applications</h2>
+        <p class="panel__subtitle">Search, filter, and manage your list.</p>
+      </header>
 
-        <form class="form" id="applicationForm" novalidate>
-          <input type="hidden" id="appId" name="appId" value="" />
-          <div class="form__row">
-            <label class="form__label" for="company">Company *</label>
-            <input
-              class="form__input"
-              type="text"
-              id="company"
-              name="company"
-              required
-              placeholder="e.g. Magna"
-            />
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="position">Position *</label>
-            <input
-              class="form__input"
-              type="text"
-              id="position"
-              name="position"
-              required
-              placeholder="e.g. Software Engineer"
-            />
-          </div>
-
-          <div class="form__row form__row--two">
-            <div>
-              <label class="form__label" for="location">Location</label>
-              <input
-                class="form__input"
-                type="text"
-                id="location"
-                name="location"
-                placeholder="e.g. Graz"
-              />
-            </div>
-
-            <div>
-              <label class="form__label" for="appliedDate">Applied date</label>
-              <input
-                class="form__input"
-                type="date"
-                id="appliedDate"
-                name="appliedDate"
-              />
-            </div>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="jobLink">Job link</label>
-            <input
-              class="form__input"
-              type="url"
-              id="jobLink"
-              name="jobLink"
-              placeholder="https://example.com/job-posting"
-            />
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="status">Status</label>
-            <select class="form__input" id="status" name="status">
-              <option value="draft">Draft</option>
-              <option value="sent" selected>Sent</option>
-              <option value="interview">Interview</option>
-              <option value="offer">Offer</option>
-              <option value="rejected">Rejected</option>
-            </select>
-          </div>
-
-          <div class="form__row">
-            <label class="form__label" for="notes">Notes</label>
-            <textarea
-              class="form__input form__textarea"
-              id="notes"
-              name="notes"
-              rows="4"
-              placeholder="Additional information about the application..."
-            ></textarea>
-          </div>
-
-          <div class="form__actions">
-            <button class="btn btn--primary" type="submit">Save</button>
-            <button class="btn btn--ghost" type="reset">Reset</button>
-          </div>
-
-          <div class="form__message" id="formMessage" role="status" aria-live="polite"></div>
-        </form>
-      </section>
-
-      <!-- RIGHT: LIST + FILTERS -->
-      <section class="panel" aria-labelledby="listTitle">
-        <header class="panel__header">
-          <h2 class="panel__title" id="listTitle">Applications</h2>
-          <p class="panel__subtitle">Search and filter your list.</p>
-        </header>
-
-        <!-- Toolbar (ONLY ONCE!) -->
-        <div class="toolbar">
-          <div class="toolbar__group">
-            <label class="sr-only" for="search">Search</label>
-            <input
-              class="toolbar__input"
-              type="search"
-              id="search"
-              placeholder="Search a company or position"
-            />
-          </div>
-
-          <div class="toolbar__group">
-            <label class="sr-only" for="filterStatus">Filter status</label>
-            <select class="toolbar__input" id="filterStatus">
-              <option value="all" selected>All statuses</option>
-              <option value="draft">Draft</option>
-              <option value="sent">Sent</option>
-              <option value="interview">Interview</option>
-              <option value="offer">Offer</option>
-              <option value="rejected">Rejected</option>
-            </select>
-          </div>
+      <!-- Toolbar (ONLY ONCE) -->
+      <div class="toolbar">
+        <div class="toolbar__group">
+          <label class="sr-only" for="search">Search</label>
+          <input
+            class="toolbar__input"
+            type="search"
+            id="search"
+            placeholder="Search by company or position..."
+          />
         </div>
 
-        <!-- JS will render cards here -->
-        <div class="list" id="applicationsList" aria-live="polite"></div>
-      </section>
+        <div class="toolbar__group">
+          <label class="sr-only" for="filterStatus">Filter status</label>
+          <select class="toolbar__input" id="filterStatus">
+            <option value="all" selected>All statuses</option>
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- JS renders cards here -->
+      <div class="list" id="applicationsList" aria-live="polite"></div>
     </section>
 
     <section class="panel help" id="help" aria-labelledby="helpTitle">
       <h2 class="panel__title" id="helpTitle">How it works</h2>
       <ul class="help__list">
-        <li>Add applications with company, position, and status.</li>
-        <li>Use search and filter to find items quickly.</li>
-        <li>Data is stored in LocalStorage (no database needed).</li>
+        <li>Click “Add Application” to open the form.</li>
+        <li>Save adds a card to the list (stored in LocalStorage).</li>
+        <li>Edit opens the same form with the existing data.</li>
+        <li>Search and filter help you find items quickly.</li>
       </ul>
     </section>
   </main>
@@ -180,7 +85,72 @@
     </div>
   </footer>
 
-  <!-- JS -->
+  <!-- Modal (Add/Edit Form) -->
+  <div class="modal" id="appModal" hidden>
+    <div class="modal__backdrop" id="modalCloseBackdrop"></div>
+
+    <div class="modal__content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__header">
+        <h2 class="panel__title" id="modalTitle">Add application</h2>
+        <button class="btn btn--small" id="closeModalBtn" type="button">✕</button>
+      </div>
+
+      <form class="form" id="applicationForm" novalidate>
+        <input type="hidden" id="appId" name="appId" value="" />
+
+        <div class="form__row">
+          <label class="form__label" for="company">Company *</label>
+          <input class="form__input" type="text" id="company" name="company" required />
+        </div>
+
+        <div class="form__row">
+          <label class="form__label" for="position">Position *</label>
+          <input class="form__input" type="text" id="position" name="position" required />
+        </div>
+
+        <div class="form__row form__row--two">
+          <div>
+            <label class="form__label" for="location">Location</label>
+            <input class="form__input" type="text" id="location" name="location" />
+          </div>
+
+          <div>
+            <label class="form__label" for="appliedDate">Applied date</label>
+            <input class="form__input" type="date" id="appliedDate" name="appliedDate" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <label class="form__label" for="jobLink">Job link</label>
+          <input class="form__input" type="url" id="jobLink" name="jobLink" placeholder="https://..." />
+        </div>
+
+        <div class="form__row">
+          <label class="form__label" for="status">Status</label>
+          <select class="form__input" id="status" name="status">
+            <option value="draft">Draft</option>
+            <option value="sent" selected>Sent</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div class="form__row">
+          <label class="form__label" for="notes">Notes</label>
+          <textarea class="form__input form__textarea" id="notes" name="notes" rows="4"></textarea>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit">Save</button>
+          <button class="btn btn--ghost" id="cancelBtn" type="button">Cancel</button>
+        </div>
+
+        <p class="form__hint" id="modalHint" style="margin-top:8px;color:#6b7280;"></p>
+      </form>
+    </div>
+  </div>
+
   <script type="module" src="../js/app.js"></script>
 </body>
 </html>
