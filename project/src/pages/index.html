@@ -34,10 +34,9 @@
       <section class="panel" id="add" aria-labelledby="formTitle">
         <header class="panel__header">
           <h2 class="panel__title" id="formTitle">Add a new application</h2>
-          <p class="panel__subtitle">Fields with * are required.</p>
         </header>
 
-        <form class="form" id="applicationForm" novalidate>\
+        <form class="form" id="applicationForm" novalidate>
           <input type="hidden" id="appId" name="appId" value="" />
           <div class="form__row">
             <label class="form__label" for="company">Company *</label>
@@ -47,9 +46,8 @@
               id="company"
               name="company"
               required
-              placeholder="e.g., Silicon Austria Labs"
+              placeholder="e.g. Magna"
             />
-            <p class="form__hint" id="companyHint">Required</p>
           </div>
 
           <div class="form__row">
@@ -60,9 +58,8 @@
               id="position"
               name="position"
               required
-              placeholder="e.g., Working Student / ML Engineer"
+              placeholder="e.g. Software Engineer"
             />
-            <p class="form__hint" id="positionHint">Required</p>
           </div>
 
           <div class="form__row form__row--two">
@@ -73,7 +70,7 @@
                 type="text"
                 id="location"
                 name="location"
-                placeholder="e.g., Graz"
+                placeholder="e.g. Graz"
               />
             </div>
 
@@ -95,9 +92,8 @@
               type="url"
               id="jobLink"
               name="jobLink"
-              placeholder="https://..."
+              placeholder="https://example.com/job-posting"
             />
-            <p class="form__hint">Optional</p>
           </div>
 
           <div class="form__row">
@@ -118,7 +114,7 @@
               id="notes"
               name="notes"
               rows="4"
-              placeholder="Write short notes (contact, next steps, etc.)"
+              placeholder="Additional information about the application..."
             ></textarea>
           </div>
 
@@ -146,7 +142,7 @@
               class="toolbar__input"
               type="search"
               id="search"
-              placeholder="Search by company or position..."
+              placeholder="Search a company or position"
             />
           </div>
 
