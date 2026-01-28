@@ -17,7 +17,7 @@ function createAppFromForm(form) {
     company: form.company.value.trim(),
     position: form.position.value.trim(),
     location: form.location.value.trim(),
-    appliedDate: form.appliedDate.value,
+    appliedDate: form.appliedDate.value, // YYYY-MM-DD or ""
     status: form.status.value,
     jobLink: form.jobLink.value.trim(),
     notes: form.notes.value.trim(),
@@ -35,11 +35,71 @@ function fillForm(form, app) {
   form.notes.value = app.notes || "";
 }
 
+// ---- Sorting helpers ----
+function toTimeSafe(iso) {
+  if (!iso) return null;
+  const t = Date.parse(iso);
+  return Number.isNaN(t) ? null : t;
+}
+
+function sortApps(list, sortValue) {
+  const arr = [...list];
+
+  switch (sortValue) {
+    case "created_newest":
+      // id is Date.now().toString() => numeric compare
+      arr.sort((a, b) => Number(b.id) - Number(a.id));
+      break;
+
+    case "created_oldest":
+      arr.sort((a, b) => Number(a.id) - Number(b.id));
+      break;
+
+    case "company_az":
+      arr.sort((a, b) => (a.company || "").localeCompare(b.company || ""));
+      break;
+
+    case "company_za":
+      arr.sort((a, b) => (b.company || "").localeCompare(a.company || ""));
+      break;
+
+    case "applied_newest":
+      // missing dates always last
+      arr.sort((a, b) => {
+        const ta = toTimeSafe(a.appliedDate);
+        const tb = toTimeSafe(b.appliedDate);
+        if (ta === null && tb === null) return 0;
+        if (ta === null) return 1;
+        if (tb === null) return -1;
+        return tb - ta; // newest first
+      });
+      break;
+
+    case "applied_oldest":
+      arr.sort((a, b) => {
+        const ta = toTimeSafe(a.appliedDate);
+        const tb = toTimeSafe(b.appliedDate);
+        if (ta === null && tb === null) return 0;
+        if (ta === null) return 1;
+        if (tb === null) return -1;
+        return ta - tb; // oldest first
+      });
+      break;
+
+    default:
+      arr.sort((a, b) => Number(b.id) - Number(a.id));
+  }
+
+  return arr;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Elements
   const list = document.getElementById("applicationsList");
   const searchInput = document.getElementById("search");
   const filterStatus = document.getElementById("filterStatus");
+  const filterCompany = document.getElementById("filterCompany");
+  const sortBy = document.getElementById("sortBy");
 
   // Modal elements
   const modal = document.getElementById("appModal");
@@ -56,23 +116,52 @@ document.addEventListener("DOMContentLoaded", () => {
   // Data
   let apps = loadApps();
 
-  // Helpers
+  // ---- Company dropdown builder ----
+  function renderCompanyFilter() {
+    if (!filterCompany) return;
+
+    const companies = Array.from(
+      new Set(apps.map(a => (a.company || "").trim()).filter(Boolean))
+    ).sort((a, b) => a.localeCompare(b));
+
+    const current = filterCompany.value || "all";
+
+    filterCompany.innerHTML =
+      `<option value="all">All companies</option>` +
+      companies.map(c => `<option value="${c.replaceAll('"', "&quot;")}">${c}</option>`).join("");
+
+    filterCompany.value = companies.includes(current) ? current : "all";
+  }
+
+  // ---- Visible Apps (search + status + company + sort) ----
   function getVisibleApps() {
     const q = searchInput.value.trim().toLowerCase();
     const status = filterStatus.value;
+    const companySelected = filterCompany?.value || "all";
+    const sortValue = sortBy?.value || "created_newest";
 
-    return apps.filter((a) => {
-      const matchesText =
-        a.company.toLowerCase().includes(q) ||
-        a.position.toLowerCase().includes(q);
+    // filter + search
+    const filtered = apps.filter((a) => {
+      const company = (a.company || "").toLowerCase();
+      const position = (a.position || "").toLowerCase();
 
+      const matchesText = company.includes(q) || position.includes(q);
       const matchesStatus = status === "all" ? true : a.status === status;
 
-      return matchesText && matchesStatus;
+      const matchesCompany =
+        companySelected === "all"
+          ? true
+          : (a.company || "").trim() === companySelected;
+
+      return matchesText && matchesStatus && matchesCompany;
     });
+
+    // sort
+    return sortApps(filtered, sortValue);
   }
 
   function refresh() {
+    renderCompanyFilter();
     renderApps(getVisibleApps());
   }
 
@@ -98,9 +187,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initial render
   refresh();
 
-  // Search + filter
+  // Search + filter + sort
   searchInput.addEventListener("input", refresh);
   filterStatus.addEventListener("change", refresh);
+  if (filterCompany) filterCompany.addEventListener("change", refresh);
+  if (sortBy) sortBy.addEventListener("change", refresh);
 
   // Open Add modal
   openAddBtn.addEventListener("click", () => {
@@ -148,6 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
 
+    // ⚠️ اگر ui.js کارت‌ها رو با کلاس دیگری می‌سازه، این خط رو تغییر بده
     const card = e.target.closest(".card");
     if (!card) return;
 
@@ -156,13 +248,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Delete
     if (action === "delete") {
+      const appToDelete = apps.find((a) => a.id === id);
+
+      const ok = confirm(
+        `Delete this application?\n\n${appToDelete?.company || ""} - ${appToDelete?.position || ""}`
+      );
+
+      if (!ok) return;
+
       apps = apps.filter((a) => a.id !== id);
       saveApps(apps);
       refresh();
       return;
     }
 
-    // Edit (opens modal)
+    // Edit
     if (action === "edit") {
       const appToEdit = apps.find((a) => a.id === id);
       if (!appToEdit) return;
@@ -183,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Final state: Offer
+    // Final: Offer
     if (action === "offer") {
       apps = apps.map((a) => (a.id === id ? { ...a, status: "offer" } : a));
       saveApps(apps);
@@ -191,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Final state: Rejected
+    // Final: Rejected
     if (action === "reject") {
       apps = apps.map((a) => (a.id === id ? { ...a, status: "rejected" } : a));
       saveApps(apps);

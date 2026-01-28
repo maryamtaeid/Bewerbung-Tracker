@@ -50,12 +50,17 @@ export function renderApps(apps) {
       </div>
 
       <footer class="card__footer">
-        ${showNext ? `<button class="btn btn--small" data-action="next">Next</button>` : ""}
-        <button class="btn btn--small" data-action="edit">Edit</button>
-        <button class="btn btn--small" data-action="offer">Mark Offer</button>
-        <button class="btn btn--small" data-action="reject">Mark Rejected</button>
-        <button class="btn btn--small btn--danger" data-action="delete">Delete</button>
-      </footer>
+  <div class="card__footer-left">
+    <button class="btn btn--small" data-action="offer">Mark Offer</button>
+    <button class="btn btn--small" data-action="reject">Mark Rejected</button>
+  </div>
+
+  <div class="card__footer-right">
+    <button class="btn btn--small btn--info" data-action="edit">Edit</button>
+    <button class="btn btn--small btn--danger" data-action="delete">Delete</button>
+  </div>
+</footer>
+
     `;
 
     list.appendChild(card);
