@@ -2,9 +2,18 @@ import { validateApp } from "./validators.js";
 import { loadApps, saveApps } from "./storage.js";
 import { renderApps } from "./ui.js";
 
+// Progress flow (final states handled separately)
+const STATUS_FLOW = ["draft", "sent", "interview"];
+function nextStatus(current) {
+  const idx = STATUS_FLOW.indexOf(current);
+  if (idx === -1) return "sent"; // fallback
+  if (idx === STATUS_FLOW.length - 1) return current; // already last
+  return STATUS_FLOW[idx + 1];
+}
+
 function createAppFromForm(form) {
   return {
-    id: form.appId.value.trim(),           // empty => add, filled => edit
+    id: form.appId.value.trim(), // empty => add, filled => edit
     company: form.company.value.trim(),
     position: form.position.value.trim(),
     location: form.location.value.trim(),
@@ -134,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     closeModal();
   });
 
-  // Edit / Delete buttons (Event Delegation)
+  // Buttons on cards (Event Delegation)
   list.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
@@ -143,20 +152,51 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!card) return;
 
     const id = card.dataset.id;
+    const action = btn.dataset.action;
 
-    if (btn.dataset.action === "delete") {
+    // Delete
+    if (action === "delete") {
       apps = apps.filter((a) => a.id !== id);
       saveApps(apps);
       refresh();
       return;
     }
 
-    if (btn.dataset.action === "edit") {
+    // Edit (opens modal)
+    if (action === "edit") {
       const appToEdit = apps.find((a) => a.id === id);
       if (!appToEdit) return;
 
       fillForm(form, appToEdit);
       openModal("edit");
+      return;
+    }
+
+    // Progress: Next
+    if (action === "next") {
+      apps = apps.map((a) => {
+        if (a.id !== id) return a;
+        return { ...a, status: nextStatus(a.status) };
+      });
+      saveApps(apps);
+      refresh();
+      return;
+    }
+
+    // Final state: Offer
+    if (action === "offer") {
+      apps = apps.map((a) => (a.id === id ? { ...a, status: "offer" } : a));
+      saveApps(apps);
+      refresh();
+      return;
+    }
+
+    // Final state: Rejected
+    if (action === "reject") {
+      apps = apps.map((a) => (a.id === id ? { ...a, status: "rejected" } : a));
+      saveApps(apps);
+      refresh();
+      return;
     }
   });
 

@@ -24,7 +24,6 @@
         <a class="top-nav__link" href="#help">Help</a>
       </nav>
 
-      <!-- Add button -->
       <button class="btn btn--primary" id="openAddBtn" type="button">
         + Add Application
       </button>
@@ -32,14 +31,12 @@
   </header>
 
   <main class="container" id="dashboard">
-    <!-- RIGHT: LIST + FILTERS -->
     <section class="panel" aria-labelledby="listTitle">
       <header class="panel__header">
         <h2 class="panel__title" id="listTitle">Applications</h2>
-        <p class="panel__subtitle">Search, filter, and manage your list.</p>
       </header>
 
-      <!-- Toolbar (ONLY ONCE) -->
+      <!-- Toolbar: Search + Filter + Sort -->
       <div class="toolbar">
         <div class="toolbar__group">
           <label class="sr-only" for="search">Search</label>
@@ -62,9 +59,20 @@
             <option value="rejected">Rejected</option>
           </select>
         </div>
+
+        <div class="toolbar__group">
+          <label class="sr-only" for="sortBy">Sort</label>
+          <select class="toolbar__input" id="sortBy">
+            <option value="created_newest" selected>Created: newest</option>
+            <option value="created_oldest">Created: oldest</option>
+            <option value="company_az">Company: A–Z</option>
+            <option value="company_za">Company: Z–A</option>
+            <option value="applied_newest">Applied date: newest</option>
+            <option value="applied_oldest">Applied date: oldest</option>
+          </select>
+        </div>
       </div>
 
-      <!-- JS renders cards here -->
       <div class="list" id="applicationsList" aria-live="polite"></div>
     </section>
 
@@ -73,8 +81,9 @@
       <ul class="help__list">
         <li>Click “Add Application” to open the form.</li>
         <li>Save adds a card to the list (stored in LocalStorage).</li>
-        <li>Edit opens the same form with the existing data.</li>
-        <li>Search and filter help you find items quickly.</li>
+        <li>Next moves status forward: draft → sent → interview.</li>
+        <li>Mark Offer / Rejected sets the final state.</li>
+        <li>Search, filter and sort help you manage many applications.</li>
       </ul>
     </section>
   </main>
