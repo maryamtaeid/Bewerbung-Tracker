@@ -11,25 +11,6 @@
 
 <body>
   <header class="site-header">
-    <div class="list" id="applicationsList" aria-live="polite">
-<div class="toolbar">
-  <input
-    class="toolbar__input"
-    type="search"
-    id="search"
-    placeholder="Search by company or position..."
-  />
-
-  <select class="toolbar__input" id="filterStatus">
-    <option value="all" selected>All statuses</option>
-    <option value="draft">Draft</option>
-    <option value="sent">Sent</option>
-    <option value="interview">Interview</option>
-    <option value="offer">Offer</option>
-    <option value="rejected">Rejected</option>
-  </select>
-</div>
-    </div>
     <div class="container header-inner">
       <div class="brand">
         <span class="brand__logo" aria-hidden="true">📌</span>
@@ -48,26 +29,6 @@
   </header>
 
   <main class="container">
-    <!-- Quick Stats -->
-    <section class="stats" aria-label="Statistics">
-      <div class="stat-card">
-        <p class="stat-card__label">Total</p>
-        <p class="stat-card__value" id="statTotal">0</p>
-      </div>
-      <div class="stat-card">
-        <p class="stat-card__label">Sent</p>
-        <p class="stat-card__value" id="statSent">0</p>
-      </div>
-      <div class="stat-card">
-        <p class="stat-card__label">Interview</p>
-        <p class="stat-card__value" id="statInterview">0</p>
-      </div>
-      <div class="stat-card">
-        <p class="stat-card__label">Offer</p>
-        <p class="stat-card__value" id="statOffer">0</p>
-      </div>
-    </section>
-
     <section class="layout" id="dashboard">
       <!-- LEFT: FORM -->
       <section class="panel" id="add" aria-labelledby="formTitle">
@@ -76,38 +37,66 @@
           <p class="panel__subtitle">Fields with * are required.</p>
         </header>
 
-        <form class="form" id="applicationForm" novalidate>
+        <form class="form" id="applicationForm" novalidate>\
+          <input type="hidden" id="appId" name="appId" value="" />
           <div class="form__row">
             <label class="form__label" for="company">Company *</label>
-            <input class="form__input" type="text" id="company" name="company" required
-                   placeholder="e.g., Silicon Austria Labs" />
+            <input
+              class="form__input"
+              type="text"
+              id="company"
+              name="company"
+              required
+              placeholder="e.g., Silicon Austria Labs"
+            />
             <p class="form__hint" id="companyHint">Required</p>
           </div>
 
           <div class="form__row">
             <label class="form__label" for="position">Position *</label>
-            <input class="form__input" type="text" id="position" name="position" required
-                   placeholder="e.g., Working Student / ML Engineer" />
+            <input
+              class="form__input"
+              type="text"
+              id="position"
+              name="position"
+              required
+              placeholder="e.g., Working Student / ML Engineer"
+            />
             <p class="form__hint" id="positionHint">Required</p>
           </div>
 
           <div class="form__row form__row--two">
             <div>
               <label class="form__label" for="location">Location</label>
-              <input class="form__input" type="text" id="location" name="location"
-                     placeholder="e.g., Graz" />
+              <input
+                class="form__input"
+                type="text"
+                id="location"
+                name="location"
+                placeholder="e.g., Graz"
+              />
             </div>
 
             <div>
               <label class="form__label" for="appliedDate">Applied date</label>
-              <input class="form__input" type="date" id="appliedDate" name="appliedDate" />
+              <input
+                class="form__input"
+                type="date"
+                id="appliedDate"
+                name="appliedDate"
+              />
             </div>
           </div>
 
           <div class="form__row">
             <label class="form__label" for="jobLink">Job link</label>
-            <input class="form__input" type="url" id="jobLink" name="jobLink"
-                   placeholder="https://..." />
+            <input
+              class="form__input"
+              type="url"
+              id="jobLink"
+              name="jobLink"
+              placeholder="https://..."
+            />
             <p class="form__hint">Optional</p>
           </div>
 
@@ -124,8 +113,13 @@
 
           <div class="form__row">
             <label class="form__label" for="notes">Notes</label>
-            <textarea class="form__input form__textarea" id="notes" name="notes" rows="4"
-                      placeholder="Write short notes (contact, next steps, etc.)"></textarea>
+            <textarea
+              class="form__input form__textarea"
+              id="notes"
+              name="notes"
+              rows="4"
+              placeholder="Write short notes (contact, next steps, etc.)"
+            ></textarea>
           </div>
 
           <div class="form__actions">
@@ -133,9 +127,7 @@
             <button class="btn btn--ghost" type="reset">Reset</button>
           </div>
 
-          <div class="form__message" id="formMessage" role="status" aria-live="polite">
-            <!-- JS will write success/error messages here later -->
-          </div>
+          <div class="form__message" id="formMessage" role="status" aria-live="polite"></div>
         </form>
       </section>
 
@@ -143,13 +135,19 @@
       <section class="panel" aria-labelledby="listTitle">
         <header class="panel__header">
           <h2 class="panel__title" id="listTitle">Applications</h2>
-          <p class="panel__subtitle">Search, filter, and manage your list.</p>
+          <p class="panel__subtitle">Search and filter your list.</p>
         </header>
 
+        <!-- Toolbar (ONLY ONCE!) -->
         <div class="toolbar">
           <div class="toolbar__group">
             <label class="sr-only" for="search">Search</label>
-            <input class="toolbar__input" type="search" id="search" placeholder="Search by company or position..." />
+            <input
+              class="toolbar__input"
+              type="search"
+              id="search"
+              placeholder="Search by company or position..."
+            />
           </div>
 
           <div class="toolbar__group">
@@ -163,47 +161,10 @@
               <option value="rejected">Rejected</option>
             </select>
           </div>
-
-          <div class="toolbar__group">
-            <label class="sr-only" for="sortBy">Sort</label>
-            <select class="toolbar__input" id="sortBy">
-              <option value="newest" selected>Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="company">Company (A–Z)</option>
-              <option value="status">Status</option>
-            </select>
-          </div>
         </div>
 
-        <div class="list" id="applicationsList" aria-live="polite">
-          <!-- Example card (static for now) -->
-          <article class="card">
-            <header class="card__header">
-              <div>
-                <h3 class="card__title">Example Company</h3>
-                <p class="card__meta">Working Student • Graz</p>
-              </div>
-              <span class="badge badge--sent">Sent</span>
-            </header>
-
-            <div class="card__body">
-              <p class="card__line"><strong>Applied:</strong> 2026-01-06</p>
-              <p class="card__line"><strong>Link:</strong> <a href="#" class="link">Open job post</a></p>
-              <p class="card__note">Next step: follow up in 7 days.</p>
-            </div>
-
-            <footer class="card__footer">
-              <button class="btn btn--small" type="button">Edit</button>
-              <button class="btn btn--small btn--danger" type="button">Delete</button>
-            </footer>
-          </article>
-
-          <!-- Empty state (JS will toggle later) -->
-          <div class="empty" id="emptyState" hidden>
-            <p class="empty__title">No applications yet</p>
-            <p class="empty__text">Add your first application using the form on the left.</p>
-          </div>
-        </div>
+        <!-- JS will render cards here -->
+        <div class="list" id="applicationsList" aria-live="polite"></div>
       </section>
     </section>
 
@@ -212,7 +173,7 @@
       <ul class="help__list">
         <li>Add applications with company, position, and status.</li>
         <li>Use search and filter to find items quickly.</li>
-        <li>Later we will add LocalStorage so your data stays after refresh.</li>
+        <li>Data is stored in LocalStorage (no database needed).</li>
       </ul>
     </section>
   </main>
@@ -223,9 +184,7 @@
     </div>
   </footer>
 
-  <!-- JS (later) -->
-  <!-- <script type="module" src="../js/app.js"></script> -->
-   <script type="module" src="../js/app.js"></script>
-
+  <!-- JS -->
+  <script type="module" src="../js/app.js"></script>
 </body>
 </html>

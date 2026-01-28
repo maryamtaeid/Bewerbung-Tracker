@@ -1,5 +1,5 @@
 // ui.js
-// Only responsibility: render apps to the page
+// Responsibility: render application cards in the UI
 
 export function renderApps(apps) {
   const list = document.getElementById("applicationsList");
@@ -19,7 +19,9 @@ export function renderApps(apps) {
       <header class="card__header">
         <div>
           <h3 class="card__title">${app.company}</h3>
-          <p class="card__meta">${app.position}${app.location ? " • " + app.location : ""}</p>
+          <p class="card__meta">
+            ${app.position}${app.location ? " • " + app.location : ""}
+          </p>
         </div>
         <span class="badge badge--sent">${app.status}</span>
       </header>
@@ -29,6 +31,7 @@ export function renderApps(apps) {
       </div>
 
       <footer class="card__footer">
+        <button class="btn btn--small" data-action="edit">Edit</button>
         <button class="btn btn--small btn--danger" data-action="delete">Delete</button>
       </footer>
     `;
