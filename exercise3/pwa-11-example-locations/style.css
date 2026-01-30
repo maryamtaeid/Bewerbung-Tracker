@@ -1,0 +1,28 @@
+:root { --gap: 12px; }
+* { box-sizing: border-box; }
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    margin: 0; padding: 0 16px 32px;
+    line-height: 1.45;
+}
+header { padding: 16px 0; }
+h1 { margin: 0 0 4px; font-size: 1.3rem; }
+.hint { color: #666; margin: 0; }
+
+main { display: grid; gap: 24px; max-width: 840px; }
+.controls .row { display: flex; gap: var(--gap); align-items: center; }
+input[type="number"] { width: 90px; padding: 6px; }
+button { padding: 8px 12px; border: 1px solid #222; background: #fff; cursor: pointer; }
+button:hover { background: #f6f6f6; }
+
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+.card {
+    border: 1px solid #ddd; border-radius: 8px; padding: 12px;
+    display: grid; gap: 6px;
+}
+.card header { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.card h3 { margin: 0; font-size: 1rem; }
+.meta { color: #555; font-size: .9rem; }
+.desc { margin: 0; }
+.empty { color: #666; }
+footer { margin-top: 24px; color: #666; }

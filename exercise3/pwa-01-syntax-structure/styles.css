@@ -1,0 +1,5 @@
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; margin: 1.5rem; line-height: 1.5; }
+header { display: flex; gap: 1rem; align-items: center; }
+#installBtn { padding: .5rem .75rem; border: 1px solid currentColor; border-radius: .5rem; background: transparent; }
+pre { padding: .75rem; border: 1px solid currentColor; border-radius: .5rem; overflow: auto; }
