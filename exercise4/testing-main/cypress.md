@@ -277,8 +277,43 @@ Zum Nachlesen und Vertiefen:
 Diese Fragen helfen, die Arbeit mit Cypress bewusst einzuordnen:
 
 1. Wie wird ein Seitenwechsel in Cypress getestet?
+Man klickt z. B. auf einen Link/Button und prüft danach, ob man auf der richtigen Seite ist:
+
+URL prüfen (z. B. cy.url().should("include", "/login"))
+
+oder besser: ein typisches Element auf der neuen Seite prüfen (z. B. Überschrift, Formularfeld). 
+
+
 2. Wofür eignet sich Cypress besonders gut, und wo liegen Grenzen?
+
+Sehr gut: UI-/E2E-Tests im Browser (Buttons klicken, Formulare ausfüllen, DOM prüfen).
+
+Grenzen: nicht ideal für sehr komplexe Multi-Tab-/Multi-Browser-Szenarien oder wenn man echte Browser-Engines gegeneinander testen will; außerdem sind reine Backend-Tests besser mit anderen Tools. 
+
+
 3. Welche Vorteile hat die interaktive Oberfläche gegenüber reinen Headless-Läufen?
+
+Du siehst live, was im Browser passiert.
+
+Du kannst Schritte anklicken, debuggen, Screenshots/Logs leichter verstehen.
+
+Fehler findet man schneller als bei „nur Konsole“ im Headless-Modus. 
+
+
 4. Wie unterscheidet sich das Testen der Basic- und der Extended-Seiten?
+
+Basic-Seite: oft einfache Checks (Seite lädt, Überschrift da, Navigation klappt).
+
+Extended-Seite: mehr Logik/Interaktion (Formular-Validierung, Filter, dynamische Inhalte, mehr Zustände).
+=> Tests werden detaillierter und prüfen mehr Benutzeraktionen + Ergebnisse im DOM. 
+
+
 5. Warum ist es wichtig, nicht nur URLs, sondern auch DOM-Elemente zu prüfen?
+Weil eine URL „richtig“ sein kann, aber die Seite trotzdem kaputt ist (leerer Inhalt, falsches Template, Daten fehlen).
+DOM-Checks zeigen, ob der Inhalt wirklich korrekt gerendert wurde. 
+
 6. Welche Strategie könnte genutzt werden, um Cypress-Tests in eine CI-Pipeline zu integrieren?
+Typisch:
+In CI: Projekt installieren → App builden/starten → Cypress headless laufen lassen
+Pipeline so einstellen, dass sie bei Fehlern rot wird und Reports/Screenshots speichert. 
+
