@@ -1,5 +1,37 @@
 // ui.js
 // Responsibility: render application cards in the UI
+// Helper: format ISO -> Google Calendar date (UTC) YYYYMMDDTHHMMSSZ
+function toGCalDateUTC(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  const z = (n) => String(n).padStart(2, "0");
+  return (
+    d.getUTCFullYear() +
+    z(d.getUTCMonth() + 1) +
+    z(d.getUTCDate()) +
+    "T" +
+    z(d.getUTCHours()) +
+    z(d.getUTCMinutes()) +
+    z(d.getUTCSeconds()) +
+    "Z"
+  );
+}
+
+function gcalLink({ title, details = "", location = "", isoStart, durationMinutes = 60 }) {
+  if (!isoStart) return "#";
+  const start = toGCalDateUTC(isoStart);
+  const endDate = new Date(isoStart);
+  endDate.setMinutes(endDate.getMinutes() + durationMinutes);
+  const end = toGCalDateUTC(endDate.toISOString());
+
+  const url = new URL("https://calendar.google.com/calendar/render");
+  url.searchParams.set("action", "TEMPLATE");
+  url.searchParams.set("text", title);
+  url.searchParams.set("dates", `${start}/${end}`);
+  if (details) url.searchParams.set("details", details);
+  if (location) url.searchParams.set("location", location);
+  return url.toString();
+}
 
 function getBadgeClass(status) {
   // Optional: you can style these classes in CSS if you want
@@ -47,12 +79,20 @@ export function renderApps(apps) {
 
       <div class="card__body">
         <p class="card__line"><strong>Applied:</strong> ${app.appliedDate || "—"}</p>
+        ${app.interviewDateTime ? `<p class="card__line"><strong>Interview:</strong> ${new Date(app.interviewDateTime).toLocaleString()}</p>` : ""}
       </div>
 
       <footer class="card__footer">
   <div class="card__footer-left">
     <button class="btn btn--small" data-action="offer">Mark Offer</button>
     <button class="btn btn--small" data-action="reject">Mark Rejected</button>
+    ${app.interviewDateTime ? `<a class="btn btn--small" target="_blank" rel="noopener" href="${gcalLink({
+      title: `Interview — ${app.company} (${app.position})`,
+      details: app.notes || "",
+      location: app.location || "",
+      isoStart: app.interviewDateTime,
+      durationMinutes: 60
+    })}">Add to Google Calendar</a>` : ""}
   </div>
 
   <div class="card__footer-right">
