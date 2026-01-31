@@ -19,6 +19,7 @@ function createAppFromForm(form) {
     location: form.location.value.trim(),
     appliedDate: form.appliedDate.value, // YYYY-MM-DD or ""
     status: form.status.value,
+    interviewDateTime: form.interviewDateTime?.value || "",
     jobLink: form.jobLink.value.trim(),
     notes: form.notes.value.trim(),
   };
@@ -31,6 +32,7 @@ function fillForm(form, app) {
   form.location.value = app.location || "";
   form.appliedDate.value = app.appliedDate || "";
   form.status.value = app.status || "sent";
+  if (form.interviewDateTime) form.interviewDateTime.value = app.interviewDateTime || "";
   form.jobLink.value = app.jobLink || "";
   form.notes.value = app.notes || "";
 }
@@ -100,6 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterStatus = document.getElementById("filterStatus");
   const filterCompany = document.getElementById("filterCompany");
   const sortBy = document.getElementById("sortBy");
+  const exportBtn = document.getElementById("exportBtn");
 
   // Modal elements
   const modal = document.getElementById("appModal");
@@ -112,9 +115,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Form
   const form = document.getElementById("applicationForm");
+  const statusSelect = document.getElementById("status");
+  const interviewRow = document.getElementById("interviewRow");
+
+  function toggleInterviewRow() {
+    if (!interviewRow) return;
+    interviewRow.style.display = statusSelect && statusSelect.value === "interview" ? "block" : "none";
+  }
 
   // Data
   let apps = loadApps();
+
+  // ---- CSV export helpers ----
+  function escapeCsv(val) {
+    if (val === null || val === undefined) return "";
+    const s = String(val);
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function appsToCsv(data) {
+    const headers = [
+      "id",
+      "createdDate",
+      "company",
+      "position",
+      "location",
+      "appliedDate",
+      "interviewDateTime",
+      "status",
+      "jobLink",
+      "notes"
+    ];
+
+    const rows = data.map((a) => {
+      const created = a.id ? new Date(Number(a.id)).toISOString() : "";
+      return [
+        a.id || "",
+        created,
+        a.company || "",
+        a.position || "",
+        a.location || "",
+        a.appliedDate || "",
+        a.interviewDateTime || "",
+        a.status || "",
+        a.jobLink || "",
+        a.notes || ""
+      ].map(escapeCsv).join(",");
+    });
+
+    return headers.join(",") + "\n" + rows.join("\n");
+  }
+
+  function downloadCsv(filename, csvString) {
+    // add BOM for Excel
+    const bom = '\uFEFF';
+    const blob = new Blob([bom + csvString], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
 
   // ---- Company dropdown builder ----
   function renderCompanyFilter() {
@@ -187,6 +251,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initial render
   refresh();
 
+  // ensure interview row visibility matches initial form state
+  toggleInterviewRow();
+
   // Search + filter + sort
   searchInput.addEventListener("input", refresh);
   filterStatus.addEventListener("change", refresh);
@@ -197,8 +264,24 @@ document.addEventListener("DOMContentLoaded", () => {
   openAddBtn.addEventListener("click", () => {
     form.appId.value = "";
     form.reset();
+    toggleInterviewRow();
     openModal("add");
   });
+
+  // Export CSV button
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const data = apps || [];
+      if (!data.length) {
+        alert('No applications to export.');
+        return;
+      }
+
+      const csv = appsToCsv(data);
+      const now = new Date().toISOString().slice(0,19).replace(/[:T]/g, '-');
+      downloadCsv(`applications_export_${now}.csv`, csv);
+    });
+  }
 
   // Close modal actions
   closeModalBtn.addEventListener("click", closeModal);
@@ -234,12 +317,14 @@ document.addEventListener("DOMContentLoaded", () => {
     closeModal();
   });
 
+  // Show/hide interview datetime when status changes inside the modal
+  if (statusSelect) statusSelect.addEventListener("change", toggleInterviewRow);
+
   // Buttons on cards (Event Delegation)
   list.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
 
-    // ⚠️ اگر ui.js کارت‌ها رو با کلاس دیگری می‌سازه، این خط رو تغییر بده
     const card = e.target.closest(".card");
     if (!card) return;
 
@@ -274,12 +359,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Progress: Next
     if (action === "next") {
-      apps = apps.map((a) => {
-        if (a.id !== id) return a;
-        return { ...a, status: nextStatus(a.status) };
-      });
+      const appToUpdate = apps.find((a) => a.id === id);
+      if (!appToUpdate) return;
+      const newStatus = nextStatus(appToUpdate.status);
+      apps = apps.map((a) => (a.id === id ? { ...a, status: newStatus } : a));
       saveApps(apps);
       refresh();
+
+      // If moved to interview, open the edit modal so user can set interview datetime
+      if (newStatus === "interview") {
+        const updated = apps.find((a) => a.id === id);
+        if (updated) {
+          fillForm(form, updated);
+          openModal("edit");
+          // ensure interview field is visible
+          toggleInterviewRow();
+        }
+      }
       return;
     }
 
