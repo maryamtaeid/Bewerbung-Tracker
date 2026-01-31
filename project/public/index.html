@@ -26,6 +26,9 @@
       <button class="btn btn--primary" id="openAddBtn" type="button">
         + Add Application
       </button>
+      <button class="btn btn--secondary" id="exportBtn" type="button">
+        Export Report
+      </button>
     </div>
   </header>
 
@@ -149,6 +152,11 @@
             <option value="offer">Offer</option>
             <option value="rejected">Rejected</option>
           </select>
+        </div>
+
+        <div class="form__row" id="interviewRow" style="display:none;">
+          <label class="form__label" for="interviewDateTime">Interview date & time</label>
+          <input class="form__input" type="datetime-local" id="interviewDateTime" name="interviewDateTime" />
         </div>
 
         <div class="form__row">
