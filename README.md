@@ -1,52 +1,178 @@
-# Taeid_Maryam
+# Bewerbung Tracker – Projektüberblick
 
+## 📌 Projekt-Pitch 
 
+**Bewerbung Tracker** ist eine Web-Anwendung zur zentralisierten Verwaltung von Jobsuchen. Die App hilft Jobsuchenden, ihre Bewerbungen zu organisieren, den Status zu verfolgen und Interviewtermine direkt mit Google Calendar zu synchronisieren.
 
-## Getting started
+**Features**: CRUD-Operationen, Status-Workflow, Interview-Planung mit Google Calendar, CSV-Export, Live-Search/Filter/Sortierung, Offline-Ready (LocalStorage)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+**Tech-Stack**: Vanilla JavaScript (ES6+), CSS3 (Flexbox/Grid), LocalStorage, Node.js + Express, Google Calendar API (Web-Intent)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 📂 Ordnerstruktur
 
 ```
-cd existing_repo
-git remote add origin https://git-iit.fh-joanneum.at/msd-webapp/ws25-students/taeid_maryam.git
-git branch -M main
-git push -uf origin main
+taeid_maryam/
+├── project/                        # Hauptprojekt
+│   ├── public/
+│   │   ├── index.html              # Main UI + Modal Form
+│   │   ├── css/
+│   │   │   └── styles.css          # Responsive Styling (Flexbox/Grid)
+│   │   └── js/
+│   │       ├── app.js              # Main Logic (CRUD, Events, CSV)
+│   │       ├── ui.js               # Card Rendering + Google Cal Link
+│   │       ├── storage.js          # LocalStorage Interface
+│   │       └── validators.js       # Form Validation
+│   ├── src/
+│   │   └── server.js               # Express.js Server
+│   ├── package.json
+│   └── README.md                   # Project-specific Guide (Features, How to Run/Test)
+├── exercise1/                      # FH Übungen (HTML/CSS)
+├── exercise2/                      # FH Übungen (JavaScript)
+├── exercise3/                      # FH Übungen (PWA)
+├── exercise4/                      # FH Übungen (Testing)
+├── package.json
+├── README.md                       # Diese Datei (Projektüberblick)
+└── reflection_Taeid.md             # Reflexion (Was gelernt, Herausforderungen)
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://git-iit.fh-joanneum.at/msd-webapp/ws25-students/taeid_maryam/-/settings/integrations)
+## 💻 Tech-Stack
 
-## Collaborate with your team
+| Schicht | Technologie | Grund |
+|---------|------------|-------|
+| **Frontend** | Vanilla JavaScript (ES6+) | Schnell, einfach, keine Dependencies |
+| **Styling** | CSS3 (Flexbox/Grid) | Responsive Design, semantisches CSS (BEM) |
+| **Storage** | LocalStorage (Browser) | Keine DB nötig, Offline-Ready |
+| **Backend** | Node.js + Express | Statische Assets + zukünftige OAuth |
+| **Kalender** | Google Calendar API (Web-Intent) | Nutzer-kontrolliert, GDPR-konform |
+| **Export** | CSV (JavaScript) | Excel-kompatibel, keine externe Lib |
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+---
 
-## Test and Deploy
+## 🚀 Quick Start
 
-Use the built-in continuous integration in GitLab.
+### 1. Installation
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```bash
+# Repository klonen
+git clone <repo-url>
+cd taeid_maryam
 
-***
+# Dependencies installieren
+npm install
+```
 
-# Editing this README
+### 2. Dev Server starten
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```bash
+npm run dev
+```
+
+**Server läuft auf**: `http://localhost:3000`
+
+### 3. App öffnen
+
+Öffne im Browser: `http://localhost:3000`
+
+**Erste Schritte**:
+1. Klick "+ Add Application"
+2. Fülle Formular aus (Pflicht: Unternehmen, Position)
+3. Klick "Save"
+4. Klick "Next" um Status zu erhöhen (Draft → Sent → Interview)
+5. Bei Interview: Datum/Zeit eintragen, "Add to Google Calendar" klicken
+6. "Export CSV" um Daten zu exportieren
+
+---
+
+## 🏗️ Architektur-Skizze
+
+```
+┌─────────────────────────────────────────┐
+│          Nutzer (Browser)               │
+├─────────────────────────────────────────┤
+│  HTML (Form, Cards, Modal)              │
+│  ├─ app.js (Event Handler, CRUD, CSV)  │
+│  ├─ ui.js (Rendering, Google Cal Link) │
+│  ├─ storage.js (LocalStorage)          │
+│  └─ validators.js (Validation)         │
+├─────────────────────────────────────────┤
+│  LocalStorage (JSON Persistence)       │
+├─────────────────────────────────────────┤
+│  External APIs:                         │
+│  ├─ Google Calendar (TEMPLATE Link)     │
+│  └─ Browser Download (CSV Blob)        │
+└─────────────────────────────────────────┘
+```
+
+**Datenpfluss**: Form Input → Validation → Save (LocalStorage) → Render (UI)
+
+---
+
+## ✅ Features (MVP)
+
+- ✅ **CRUD**: Add, Edit, Delete Bewerbungen
+- ✅ **Status-Workflow**: Draft → Sent → Interview → Offer/Rejected
+- ✅ **Interview-Planung**: DateTime + Google Calendar Integration
+- ✅ **Search & Filter**: Nach Firma, Position, Status, Firma-Liste
+- ✅ **Sortierung**: Nach Datum, Firma (A-Z/Z-A), Bewerbungs-Datum
+- ✅ **CSV-Export**: Alle Daten in Excel exportieren
+- ✅ **Responsive Design**: Mobile-friendly
+- ✅ **LocalStorage**: Offline-Ready, kein Login nötig
+
+---
+
+## 🚀 Quick Start
+
+### 1. Installation
+
+```bash
+# Repository klonen
+git clone <repo-url>
+cd taeid_maryam
+
+# Dependencies installieren
+npm install
+```
+
+### 2. Dev Server starten
+
+```bash
+npm run dev
+```
+
+**Server läuft auf**: `http://localhost:3000`
+
+### 3. App öffnen
+
+Öffne im Browser: `http://localhost:3000`
+
+**Erste Schritte**:
+1. Klick "+ Add Application"
+2. Fülle Formular aus (Pflicht: Unternehmen, Position)
+3. Klick "Save"
+4. Klick "Next" um Status zu erhöhen (Draft → Sent → Interview)
+5. Bei Interview: Datum/Zeit eintragen, "Add to Google Calendar" klicken
+6. "Export CSV" um Daten zu exportieren
+
+---
+
+## 📚 Dokumentation
+
+- **[project/README.md](project/README.md)** – Project-spezifische Features, How to Run/Test
+- **[TECHNICAL.md](TECHNICAL.md)** – Technical Deep-Dive: Use-Cases, API-Design, Architecture Decisions
+- **[reflection_Taeid.md](reflection_Taeid.md)** – Reflexion: Was gelernt, Herausforderungen, Nächste Schritte
+
+---
+
+## 🎓 Lernziele
+
+✅ **Frontend**: Vanilla JavaScript, Event Handling, DOM Manipulation, CSS3  
+✅ **Web APIs**: LocalStorage, Google Calendar, CSV Download  
+✅ **Software Engineering**: CRUD, Data Validation, Component Architecture  
+✅ **DevOps**: Git, Node.js, npm, Express Server
 
 ## Suggestions for a good README
 
