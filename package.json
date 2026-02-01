@@ -5,9 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "node project/src/server.js",
-    "start": "node project/src/server.js"
-  },
+    "start": "node project/src/server.js",
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --headed --debug",
+    "report": "playwright show-report"
+},
   "dependencies": {
     "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.35.0",
+    "jsdom": "^27.4.0",
+    "vitest": "^4.0.18"
   }
 }
