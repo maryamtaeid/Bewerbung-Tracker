@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// توجه: مسیر را دقیق مطابق پروژه‌ات گذاشتم
+
 import {
   nextStatus,
   createAppFromForm,
@@ -12,7 +12,7 @@ import {
 } from "../../public/js/app.js";
 
 function makeForm(values = {}) {
-  // یک mock ساده از form (بدون DOM)
+
   return {
     appId: { value: values.appId ?? "" },
     company: { value: values.company ?? "" },
@@ -25,11 +25,11 @@ function makeForm(values = {}) {
       : undefined,
     jobLink: { value: values.jobLink ?? "" },
     notes: { value: values.notes ?? "" },
-    reset: () => {} // فقط برای اینکه اگر جایی صدا زده شد نشکند
+    reset: () => {} 
   };
 }
 
-test.describe("app.js helpers (Playwright-only unit tests)", () => {
+test.describe("app.js helpers ", () => {
   test("nextStatus follows the flow + handles edge cases", () => {
     expect(nextStatus("draft")).toBe("sent");
     expect(nextStatus("sent")).toBe("interview");
@@ -122,14 +122,14 @@ test.describe("app.js helpers (Playwright-only unit tests)", () => {
     ];
 
     const sorted = sortApps(list, "applied_newest").map(a => a.id);
-    expect(sorted).toEqual(["3", "2", "1"]); // missing last
+    expect(sorted).toEqual(["3", "2", "1"]); 
   });
 
 test("escapeCsv quotes and escapes quotes", () => {
   expect(escapeCsv("a")).toBe('"a"');
   expect(escapeCsv('a"b')).toBe('"a""b"');
 
-  // null/undefined => empty string (طبق پیاده‌سازی فعلی)
+  
   expect(escapeCsv(null)).toBe("");
   expect(escapeCsv(undefined)).toBe("");
 });

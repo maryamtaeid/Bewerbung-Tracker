@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('UI rendering via E2E (no fixtures)', () => {
+test.describe('UI rendering via E2E ', () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => localStorage.clear());
     await page.goto('/');
   });
 
-  test('shows empty state (no cards) on first load', async ({ page }) => {
+  test('shows empty state  on first load', async ({ page }) => {
     const list = page.locator('#applicationsList');
 
     await expect(list.locator('.card')).toHaveCount(0);
