@@ -1,2 +1,11 @@
 node_modules/
 .env
+
+# Playwright outputs
+.playwright-output/
+playwright-report/
+test-results/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
