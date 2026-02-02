@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="app.js" defer></script>
+    <title>External Data Integration</title>
+    <style>
+        #loading { display: none; color: blue; font-weight: bold; }
+        .controls { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>User Directory</h1>
+    
+    <div class="controls">
+        <button id="loadDataButton">Fetch Users</button>
+        <input type="text" id="searchBox" placeholder="Search by name..." disabled>
+        <button id="sortButton" disabled>Sort Alphabetically</button>
+    </div>
+
+    <div id="loading">Loading data, please wait...</div>
+    <ul id="data-list"></ul>
+
+    
+</body>
+</html>
