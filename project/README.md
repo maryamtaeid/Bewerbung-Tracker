@@ -179,20 +179,20 @@ Einfach zu erzeugen
 6. "Export CSV" um Daten zu exportieren
 
 ### Demo (GIF)
-![Demo Bewerbung Tracker](images/Animation.gif)
+![Demo Bewerbung Tracker](public/images/Animation.gif)
 
 ### Screenshots (Kernfeatures)
 **Main View**
-![Main View](images/main-view.png)
+![Main View](public/images/main-view.png)
 
 **Add / Edit Modal**
-![Add/Edit Modal](images/add-edit-modal.png)
+![Add/Edit Modal](public/images/add-edit-modal.png)
 
 **Interview + Google Calendar**
-![Interview + Calendar](images/interview-calendar.png)
+![Interview + Calendar](public/images/interview-calendar.png)
 
 **CSV Export (Excel)**
-![CSV Export](images/csv-export-excel.png)
+![CSV Export](public/images/csv-export-excel.png)
 
 
 
