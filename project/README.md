@@ -168,11 +168,31 @@ Einfach zu erzeugen
 2. Klick auf **Export CSV**
 3. Datei in Excel öffnen → Daten korrekt in Spalten
 
+## 🎥 Demo & Screenshots
 
+**Erste Schritte**:
+1. Klick "+ Add Application"
+2. Fülle Formular aus (Pflicht: Unternehmen, Position)
+3. Klick "Save"
+4. Klick "Next" um Status zu erhöhen (Draft → Sent → Interview)
+5. Bei Interview: Datum/Zeit eintragen, "Add to Google Calendar" klicken
+6. "Export CSV" um Daten zu exportieren
 
+### Demo (GIF)
+![Demo Bewerbung Tracker](images/Animation.gif)
 
+### Screenshots (Kernfeatures)
+**Main View**
+![Main View](images/main-view.png)
 
+**Add / Edit Modal**
+![Add/Edit Modal](images/add-edit-modal.png)
 
+**Interview + Google Calendar**
+![Interview + Calendar](images/interview-calendar.png)
+
+**CSV Export (Excel)**
+![CSV Export](images/csv-export-excel.png)
 
 
 

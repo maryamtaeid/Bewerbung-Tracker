@@ -119,14 +119,6 @@ npm run dev
 
 Öffne im Browser: `http://localhost:3000`
 
-**Erste Schritte**:
-1. Klick "+ Add Application"
-2. Fülle Formular aus (Pflicht: Unternehmen, Position)
-3. Klick "Save"
-4. Klick "Next" um Status zu erhöhen (Draft → Sent → Interview)
-5. Bei Interview: Datum/Zeit eintragen, "Add to Google Calendar" klicken
-6. "Export CSV" um Daten zu exportieren
-
 ---
 
 ## 📚 Dokumentation
