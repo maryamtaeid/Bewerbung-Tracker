@@ -21,7 +21,7 @@ body{
 }
 
 .container{
-  width: min(1100px, 92%);
+  width: min(1280px, 94%);
   margin: 0 auto;
 }
 
@@ -86,7 +86,7 @@ main.container{
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 16px;
+  padding: 18px;
   margin-bottom: 14px;
 }
 
@@ -146,15 +146,16 @@ main.container{
 .list{
   display: grid;
   gap: 12px;
-  grid-template-columns: 1fr 1fr;   /* ✅ two columns */
-  align-items: start;
+  grid-template-columns: repeat(3, 1fr);
 }
 
-@media (max-width: 900px){
-  .list{
-    grid-template-columns: 1fr;     /* ✅ back to one column on small screens */
-  }
+@media (max-width: 1100px){
+  .list{ grid-template-columns: repeat(2, 1fr); }
 }
+@media (max-width: 900px){
+  .list{ grid-template-columns: 1fr; }
+}
+
 
 
 .card{
@@ -378,4 +379,47 @@ main.container{
   .card__footer-right{
     justify-content: flex-end;
   }
+}
+.hero__img{
+  width: min(150px, 35vw); 
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  opacity: 0.95;
+  border-radius: 18px
+}
+
+.card__header-right{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  opacity: .9;
+}
+.cal-icon:hover{ background: #fbfaf7; opacity: 1; }
+
+.note-popover{
+  position: absolute;
+  margin-top: 6px;
+  padding: 8px 10px;
+  max-width: 260px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+  font-size: 13px;
+  color: #111827;
+  z-index: 50;
 }

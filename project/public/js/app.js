@@ -221,8 +221,10 @@ if (typeof document !== "undefined") {
       const filtered = apps.filter((a) => {
         const company = (a.company || "").toLowerCase();
         const position = (a.position || "").toLowerCase();
+        const notes = (a.notes || "").toLowerCase();
 
-        const matchesText = company.includes(q) || position.includes(q);
+
+        const matchesText = company.includes(q) || position.includes(q) || notes.includes(q);
         const matchesStatus = status === "all" ? true : a.status === status;
 
         const matchesCompany =
