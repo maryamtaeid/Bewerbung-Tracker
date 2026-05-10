@@ -38,6 +38,73 @@
 
 
   <main class="container" id="dashboard">
+
+    <!-- AI Job Search Assistant section: searches external jobs and ranks them based on user skills. -->
+    <section class="panel" id="aiJobAssistant" aria-labelledby="aiJobAssistantTitle">
+      <header class="panel__header">
+        <div>
+          <p class="eyebrow">KI-gestützte Erweiterung</p>
+          <h2 class="panel__title" id="aiJobAssistantTitle">AI Job Search Assistant</h2>
+          <p class="panel__subtitle">
+            Search external job offers and rank them based on your skills.
+          </p>
+        </div>
+      </header>
+
+      <!-- Job search toolbar: user enters keyword, location, skills, and optional filters. -->
+      <div class="toolbar">
+        <div class="toolbar__group">
+          <label class="sr-only" for="jobKeyword">Keyword</label>
+          <input
+            class="toolbar__input"
+            type="text"
+            id="jobKeyword"
+            placeholder="Job title or keyword, e.g. Java Developer"
+          />
+        </div>
+
+        <div class="toolbar__group">
+          <label class="sr-only" for="jobLocation">Location</label>
+          <input
+            class="toolbar__input"
+            type="text"
+            id="jobLocation"
+            placeholder="Location, e.g. Graz, Vienna, Remote"
+          />
+        </div>
+
+        <div class="toolbar__group">
+          <label class="sr-only" for="userSkills">Your skills</label>
+          <input
+            class="toolbar__input"
+            type="text"
+            id="userSkills"
+            placeholder="Your skills, e.g. Java, SQL, Git, HTML, CSS"
+          />
+        </div>
+
+        <label class="checkbox-option">
+          <input type="checkbox" id="remoteOnly" />
+          Remote only
+        </label>
+
+        <label class="checkbox-option">
+          <input type="checkbox" id="visaSponsorship" />
+          Visa sponsorship
+        </label>
+
+        <button class="btn btn--primary" id="searchJobsBtn" type="button">
+          Search Jobs
+        </button>
+      </div>
+
+      <!-- Status message for loading, errors, or search results. -->
+      <div class="job-status" id="jobSearchStatus"></div>
+
+      <!-- External job results will be inserted here by jobAssistant.js. -->
+      <div class="job-results" id="jobResults"></div>
+    </section>
+
     <section class="panel" aria-labelledby="listTitle">
       <header class="panel__header">
         <h2 class="panel__title" id="listTitle">Applications</h2>
@@ -182,5 +249,8 @@
   </div>
 
   <script type="module" src="./js/app.js"></script>
+
+  <!-- Job Assistant JavaScript: handles external job search, matching score, and importing jobs into the tracker. -->
+  <script type="module" src="./js/jobAssistant.js"></script>
 </body>
 </html>
