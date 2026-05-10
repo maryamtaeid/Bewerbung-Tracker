@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node project/src/server.js",
-    "start": "node project/src/server.js",
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
     "test": "playwright test",
     "test:e2e": "playwright test",
     "test:ui": "playwright test --ui",
