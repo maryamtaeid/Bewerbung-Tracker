@@ -423,3 +423,72 @@ main.container{
   color: #111827;
   z-index: 50;
 }
+/* AI Job Search Assistant: status text shown during search or when results are loaded. */
+.job-status {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+/* AI Job Search Assistant: container for external job result cards. */
+.job-results {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* AI Job Search Assistant: single job result card. */
+.job-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* AI Job Search Assistant: header area with title, company, location, and match score. */
+.job-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* AI Job Search Assistant: job title. */
+.job-card__title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+/* AI Job Search Assistant: company and location information. */
+.job-card__meta {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* AI Job Search Assistant: calculated matching percentage. */
+.job-card__score {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* AI Job Search Assistant: short explanation of why the job matches. */
+.job-card__explanation {
+  margin: 12px 0;
+  color: #374151;
+}
+
+/* AI Job Search Assistant: action buttons for opening or importing a job. */
+.job-card__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
