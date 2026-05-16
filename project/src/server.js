@@ -12,7 +12,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Allow the server to read JSON request bodies.
-// This is useful for API routes.
 app.use(express.json());
 
 // Serve static frontend files from the public folder.
@@ -35,6 +34,44 @@ function normalizeAdzunaJob(job, countryCode) {
     remote: false,
     country: countryCode
   };
+}
+
+// Fetch jobs from one Adzuna country endpoint.
+async function fetchAdzunaJobsForCountry({
+  countryCode,
+  appId,
+  appKey,
+  keywordValue,
+  locationValue,
+  resultsPerCountry
+}) {
+  const apiUrl = new URL(
+    `https://api.adzuna.com/v1/api/jobs/${countryCode}/search/1`
+  );
+
+  apiUrl.searchParams.set("app_id", appId);
+  apiUrl.searchParams.set("app_key", appKey);
+  apiUrl.searchParams.set("results_per_page", String(resultsPerCountry));
+
+  if (keywordValue) {
+    apiUrl.searchParams.set("what", keywordValue);
+  }
+
+  if (locationValue) {
+    apiUrl.searchParams.set("where", locationValue);
+  }
+
+  const response = await fetch(apiUrl);
+
+  if (!response.ok) {
+    throw new Error(`Adzuna API error for ${countryCode}: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return (data.results || []).map((job) =>
+    normalizeAdzunaJob(job, countryCode)
+  );
 }
 
 // API route for the AI Job Search Assistant.
@@ -63,8 +100,10 @@ app.get("/api/jobs/search", async (req, res) => {
     const searchScope = String(scope).toLowerCase().trim();
 
     // Austria is the default country.
-    // Europe mode searches several country-specific Adzuna endpoints and merges the results.
     const defaultCountry = process.env.ADZUNA_DEFAULT_COUNTRY || "at";
+
+    // Europe mode searches several country-specific Adzuna endpoints.
+    // If one country fails, the others can still return results.
     const europeCountries = (process.env.ADZUNA_EU_COUNTRIES || "at,de,ch,nl,fr,gb")
       .split(",")
       .map((country) => country.trim())
@@ -73,44 +112,49 @@ app.get("/api/jobs/search", async (req, res) => {
     const countriesToSearch =
       searchScope === "europe" ? europeCountries : [defaultCountry];
 
-    const page = 1;
-    const resultsPerCountry = 10;
+    const resultsPerCountry = searchScope === "europe" ? 8 : 20;
 
-    const requests = countriesToSearch.map(async (countryCode) => {
-      const apiUrl = new URL(
-        `https://api.adzuna.com/v1/api/jobs/${countryCode}/search/${page}`
-      );
+    const countryRequests = countriesToSearch.map((countryCode) =>
+      fetchAdzunaJobsForCountry({
+        countryCode,
+        appId,
+        appKey,
+        keywordValue,
+        locationValue,
+        resultsPerCountry
+      })
+    );
 
-      apiUrl.searchParams.set("app_id", appId);
-      apiUrl.searchParams.set("app_key", appKey);
-      apiUrl.searchParams.set("results_per_page", String(resultsPerCountry));
+    // allSettled prevents one failed country request from breaking the whole search.
+    const settledResults = await Promise.allSettled(countryRequests);
 
-      if (keywordValue) {
-        apiUrl.searchParams.set("what", keywordValue);
+    const successfulResults = [];
+    const failedCountries = [];
+
+    settledResults.forEach((result, index) => {
+      const countryCode = countriesToSearch[index];
+
+      if (result.status === "fulfilled") {
+        successfulResults.push(...result.value);
+      } else {
+        failedCountries.push({
+          country: countryCode,
+          error: result.reason.message
+        });
+
+        console.warn(`Adzuna request failed for ${countryCode}:`, result.reason.message);
       }
-
-      if (locationValue) {
-        apiUrl.searchParams.set("where", locationValue);
-      }
-
-      // Adzuna does not provide a universal remote filter in the same simple way.
-      // Therefore remote filtering is handled after receiving the results.
-      const response = await fetch(apiUrl);
-
-      if (!response.ok) {
-        throw new Error(`Adzuna API error for ${countryCode}: ${response.status}`);
-      }
-
-      const data = await response.json();
-
-      return (data.results || []).map((job) =>
-        normalizeAdzunaJob(job, countryCode)
-      );
     });
 
-    const resultsByCountry = await Promise.all(requests);
+    let jobs = successfulResults;
 
-    let jobs = resultsByCountry.flat();
+    // If every country failed, return a real error.
+    if (jobs.length === 0 && failedCountries.length === countriesToSearch.length) {
+      return res.status(500).json({
+        message: "All Adzuna API requests failed.",
+        failedCountries
+      });
+    }
 
     // Remove duplicate jobs by URL.
     const uniqueJobs = new Map();
@@ -124,8 +168,8 @@ app.get("/api/jobs/search", async (req, res) => {
     jobs = Array.from(uniqueJobs.values());
 
     // Optional remote filter.
-    // Since external APIs may describe remote work inside the text, we check title,
-    // location, and description for common remote-related words.
+    // Adzuna does not always provide a simple remote boolean,
+    // so we check common remote-related words in the job text.
     if (remoteOnly) {
       jobs = jobs.filter((job) => {
         const text = `${job.title} ${job.location} ${job.description}`.toLowerCase();
@@ -143,7 +187,8 @@ app.get("/api/jobs/search", async (req, res) => {
       jobs: jobs.slice(0, 30),
       source: "Adzuna",
       scope: searchScope,
-      countries: countriesToSearch
+      countries: countriesToSearch,
+      failedCountries
     });
   } catch (error) {
     console.error("Adzuna job API error:", error);
