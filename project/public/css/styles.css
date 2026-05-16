@@ -492,3 +492,28 @@ main.container{
   gap: 8px;
   flex-wrap: wrap;
 }
+/* AI Job Search Assistant: analysis block inside each job card. */
+.job-card__analysis {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+}
+
+/* AI Job Search Assistant: paragraphs inside the analysis block. */
+.job-card__analysis p {
+  margin: 6px 0;
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* AI Job Search Assistant: labels such as AI assessment, matched skills, and recommendation. */
+.job-card__analysis strong {
+  color: #111827;
+}
+
+/* AI Job Search Assistant: improve spacing between card analysis and buttons. */
+.job-card__actions {
+  margin-top: 14px;
+}
