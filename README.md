@@ -1,137 +1,414 @@
-# 📌Bewerbung Tracker – Projektüberblick
+cat > README.md <<'EOF'
+# Bewerbung Tracker
 
+A web application for managing job applications in one place.
 
-**Bewerbung Tracker** ist eine Web-Anwendung zur zentralisierten Verwaltung von Jobsuchen. Die App hilft Jobsuchenden, ihre Bewerbungen zu organisieren, den Status zu verfolgen und Interviewtermine direkt mit Google Calendar zu synchronisieren.
+The project includes an AI-supported Job Search Assistant that uses an external job API and skill-based matching to recommend suitable job offers.
+
+---
 
 ## Features
 
-- **Application Form (CRUD):** Add, edit, and delete applications with key fields (company, position, link, notes).
-- **Status Workflow:** Track progress with clear states (Draft → Sent → Interview → Offer / Rejected).
-- **Interview Planning:** Save interview date/time and create a pre-filled Google Calendar event via Web-Intent link.
-- **Live Search & Filters:** Quickly find applications by company/position and filter by status.
-- **Sorting Options:** Sort applications by date (newest/oldest) or alphabetically (A–Z / Z–A).
-- **CSV Export:** Export all applications to an Excel-compatible CSV file.
-- **Offline-Ready Storage:** Automatically persist data in LocalStorage (no login, no database).
+### Application Tracker
 
+- Add new job applications
+- Edit existing applications
+- Track application status
+- Search applications by company, position, or notes
+- Filter applications by status
+- Filter applications by company
+- Sort applications by creation date, company name, or applied date
+- Store application data in LocalStorage
+- Export an application report
 
-**Tech-Stack**: Vanilla JavaScript (ES6+), CSS3 (Flexbox/Grid), LocalStorage, Node.js + Express, Google Calendar API (Web-Intent)
+### AI Job Search Assistant
+
+The project includes a KI-gestützte Erweiterung: Jobsuche mit externer API.
+
+The assistant can:
+
+- Search real job offers using the Adzuna Job Search API
+- Search jobs in Austria or across selected European countries
+- Search by keyword and location
+- Filter for remote-related jobs
+- Compare job descriptions with the user’s entered skills
+- Calculate a match score
+- Show an AI-style assessment
+- Show matched and missing skills
+- Give a short recommendation for each job
+- Open the original job advertisement
+- Import a selected job into the application tracker
 
 ---
 
-## 📂 Ordnerstruktur
+## AI-Supported Job Search Concept
 
+The AI Job Search Assistant combines three main parts:
+
+```text
+External Job API
+        ↓
+Skill-Based Matching Algorithm
+        ↓
+Ranked Job Recommendations
 ```
-taeid_maryam/
-├── project/                        # Hauptprojekt
-│   ├── public/
-│   │   ├── index.html              # Main UI + Modal Form
-│   │   ├── css/
-│   │   │   └── styles.css          # Responsive Styling (Flexbox/Grid)
-│   │   └── js/
-│   │       ├── app.js              # Main Logic (CRUD, Events, CSV)
-│   │       ├── ui.js               # Card Rendering + Google Cal Link
-│   │       ├── storage.js          # LocalStorage Interface
-│   │       └── validators.js       # Form Validation
-│   ├── src/
-│   │   └── server.js               # Express.js Server
-│   ├── package.json
-│   └── README.md                   # Project-specific Guide (Features, How to Run/Test)
-├── exercise1/                      # FH Übungen (HTML/CSS)
-├── exercise2/                      # FH Übungen (JavaScript)
-├── exercise3/                      # FH Übungen (PWA)
-├── exercise4/                      # FH Übungen (Testing)
+
+The system fetches job offers from an external API and analyzes the job title, company name, location, and description.
+
+It compares this information with the user’s entered skills and calculates a match score.
+
+Example:
+
+```text
+User skills:
+Java, SQL, Git, HTML, CSS
+
+Job description:
+Looking for a developer with Java, SQL, and Git experience.
+
+Result:
+Matched skills: Java, SQL, Git
+Missing skills: HTML, CSS
+Match score: 60%
+AI assessment: Medium match
+```
+
+This makes the job search process more intelligent and personalized.
+
+---
+
+## Technology Stack
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express.js
+- Adzuna Job Search API
+- LocalStorage
+- Git / GitHub
+
+---
+
+## Project Structure
+
+```text
+project/
+├── public/
+│   ├── css/
+│   │   └── styles.css
+│   ├── images/
+│   │   └── hero.jpg
+│   ├── js/
+│   │   ├── app.js
+│   │   └── jobAssistant.js
+│   └── index.html
+├── src/
+│   └── server.js
+├── .env
+├── .gitignore
 ├── package.json
-├── README.md                       # Diese Datei (Projektüberblick)
-└── reflection_Taeid.md             # Reflexion (Was gelernt, Herausforderungen)
----
-
-## 💻 Tech-Stack
-
-| Category | Technologies/Tools | Explanation |
-|---|---|---|
-| Frontend | HTML5, CSS3, Vanilla JavaScript (ES6+) | Builds the UI, styling, and client-side logic. Chosen for simplicity, wide browser support, and no framework dependency. |
-| Backend | Node.js, Express.js | Serves static files and provides a lightweight server structure for the app. |
-| Testing | Playwright, Vitest, JSDOM | Playwright is used for end-to-end UI testing (full user flows). Vitest + JSDOM enable fast tests for isolated logic when needed. |
-| Tools | Git, npm | Git for version control and collaboration; npm for dependency management and running scripts (dev/test/report). |
-| Storage | Browser LocalStorage | Persists application data locally in the browser, enabling offline usage without a database or authentication. |
-
+├── package-lock.json
+└── README.md
+```
 
 ---
-### 2. Start the Server
+
+## Installation
+
+Clone or download the project and open the project folder in VS Code.
+
+Install dependencies:
 
 ```bash
-npm run dev
-```
-
-**Server läuft auf**: `http://localhost:3000`
-
-### 3. Open the App
-
-Open your browser and visit: `http://localhost:3000`
-
----
-
-## 🏗️ Architektur-Skizze
-
-```
-┌─────────────────────────────────────────┐
-│          Nutzer (Browser)               │
-├─────────────────────────────────────────┤
-│  HTML (Form, Cards, Modal)              │
-│  ├─ app.js (Event Handler, CRUD, CSV)  │
-│  ├─ ui.js (Rendering, Google Cal Link) │
-│  ├─ storage.js (LocalStorage)          │
-│  └─ validators.js (Validation)         │
-├─────────────────────────────────────────┤
-│  LocalStorage (JSON Persistence)       │
-├─────────────────────────────────────────┤
-│  External APIs:                         │
-│  ├─ Google Calendar (TEMPLATE Link)     │
-│  └─ Browser Download (CSV Blob)        │
-└─────────────────────────────────────────┘
-```
-
-**Datenpfluss**: Form Input → Validation → Save (LocalStorage) → Render (UI)
-
----
-
-## 🚀 Quick Start
-
-### 1. Installation
-
-```bash
-# Repository klonen
-git clone <https://git-iit.fh-joanneum.at/msd-webapp/ws25-students/taeid_maryam>
-cd taeid_maryam
-
-# Dependencies installieren
 npm install
 ```
-### 2. Dev Server starten
+
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-**Server läuft auf**: `http://localhost:3000`
+Open the application in the browser:
 
-### 3. App öffnen
+```text
+http://localhost:3000
+```
 
-Öffne im Browser: `http://localhost:3000`
+Important:
+
+The project must be opened through the Express server on port `3000`.
+
+Do not use Live Server on port `5500`, because the AI Job Search Assistant needs the backend API route:
+
+```text
+/api/jobs/search
+```
 
 ---
 
-## 📚 Dokumentation
+## Environment Variables
 
-- **[project/README.md](project/README.md)** – Project-spezifische Features, How to Run/Test
-- **[TECHNICAL.md](TECHNICAL.md)** – Technical Deep-Dive: Use-Cases, API-Design, Architecture Decisions
-- **[reflection_Taeid.md](reflection_Taeid.md)** – Reflexion: Was gelernt, Herausforderungen, Nächste Schritte
+The project uses the Adzuna API.
+
+API credentials must be stored in a `.env` file.
+
+Create a `.env` file in the project root:
+
+```env
+ADZUNA_APP_ID=your_app_id_here
+ADZUNA_APP_KEY=your_app_key_here
+ADZUNA_DEFAULT_COUNTRY=at
+ADZUNA_EU_COUNTRIES=at,de,ch,nl,fr,gb
+```
+
+Do not commit the `.env` file to GitHub.
+
+The `.gitignore` file should contain:
+
+```gitignore
+.env
+```
 
 ---
 
-## 🎓 Lernziele
+## Adzuna Search Scope
 
-✅ **Frontend**: Vanilla JavaScript, Event Handling, DOM Manipulation, CSS3  
-✅ **Web APIs**: LocalStorage, Google Calendar, CSV Download  
-✅ **Software Engineering**: CRUD, Data Validation, Component Architecture  
-✅ **DevOps**: Git, Node.js, npm, Express Server
+The assistant supports two search scopes.
+
+### Austria
+
+Searches only Austrian job offers.
+
+```text
+scope=austria
+```
+
+Default country:
+
+```text
+at
+```
+
+### Europe
+
+Searches multiple European job markets by sending requests to several country-specific Adzuna endpoints and merging the results.
+
+Default European countries:
+
+```text
+at,de,ch,nl,fr,gb
+```
+
+This makes it possible to search jobs in Austria, Germany, Switzerland, the Netherlands, France, and the United Kingdom.
+
+---
+
+## Backend API Route
+
+The backend provides this route:
+
+```text
+GET /api/jobs/search
+```
+
+Example for Austria:
+
+```text
+/api/jobs/search?keyword=developer&location=Graz&scope=austria
+```
+
+Example for Europe:
+
+```text
+/api/jobs/search?keyword=developer&location=Berlin&scope=europe
+```
+
+The backend sends the request to Adzuna, normalizes the job data, and returns it to the frontend.
+
+Returned job format:
+
+```js
+{
+  title: "Software Developer",
+  company_name: "Example Company",
+  location: "Graz, Austria",
+  description: "Job description text...",
+  url: "https://...",
+  country: "at"
+}
+```
+
+---
+
+## AI Matching Logic
+
+The AI Job Search Assistant uses a transparent skill-based matching algorithm.
+
+The user enters skills such as:
+
+```text
+Java, SQL, Git, HTML, CSS
+```
+
+The system checks whether these skills appear in:
+
+- Job title
+- Company name
+- Location
+- Job description
+
+Then it calculates:
+
+```text
+match score = matched skills / entered skills * 100
+```
+
+The assistant also generates:
+
+- AI assessment
+- Matched skills
+- Missing skills
+- Recommendation
+
+Example output:
+
+```text
+AI assessment: Medium match
+Matched skills: Java, SQL, Git
+Missing skills: HTML, CSS
+Recommendation: This job could be relevant, but some important skills are missing.
+```
+
+---
+
+## How to Use the Application
+
+1. Start the server with:
+
+```bash
+npm run dev
+```
+
+2. Open:
+
+```text
+http://localhost:3000
+```
+
+3. Use the AI Job Search Assistant:
+
+```text
+Keyword: developer
+Location: Graz
+Scope: Austria
+Skills: Java, SQL, Git
+```
+
+4. Click:
+
+```text
+Search Jobs
+```
+
+5. The assistant shows ranked job results with match scores and recommendations.
+
+6. The user can open the original job advertisement or add the job to the tracker.
+
+---
+
+## Example Searches
+
+### Austria
+
+```text
+Keyword: developer
+Location: Graz
+Scope: Austria
+Skills: Java, SQL, Git
+```
+
+### Europe
+
+```text
+Keyword: developer
+Location: Berlin
+Scope: Europe
+Skills: Java, SQL, Git
+```
+
+### Remote Jobs
+
+```text
+Keyword: software engineer
+Location:
+Scope: Europe
+Skills: JavaScript, React, Node.js
+Remote only: checked
+```
+
+---
+
+## Security Notes
+
+API keys are stored in `.env`.
+
+The `.env` file must not be pushed to GitHub.
+
+Good:
+
+```text
+.env is ignored by Git
+```
+
+Bad:
+
+```text
+.env is committed to GitHub
+```
+
+---
+
+## Current Status
+
+Implemented:
+
+- Application tracker
+- Search, filter, sort
+- LocalStorage persistence
+- Export report
+- AI Job Search Assistant
+- Adzuna API integration
+- Austria / Europe search scope
+- Skill-based job matching
+- Match score calculation
+- AI assessment and recommendation
+- Remote-related filtering
+- External job opening
+- Import job into tracker form
+
+---
+
+## Future Improvements
+
+Possible future improvements:
+
+- Add real LLM-based job analysis
+- Generate a personalized cover letter
+- Suggest missing skills to learn
+- Save favorite job offers
+- Add pagination for more job results
+- Add salary information if available
+- Add better country selection
+- Add user profile storage for reusable skills
+- Add authentication and database storage
+
+---
+
+## Project Goal
+
+The goal of this project is to extend a traditional job application tracker with an AI-supported job search feature.
+
+Instead of only storing applications manually, the system helps users discover relevant job offers, evaluate them based on their skills, and manage them inside the same application.
+EOF
