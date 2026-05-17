@@ -1,17 +1,18 @@
 // This file controls the AI Job Search Assistant section.
-// It fetches external jobs from the backend, calculates a simple skill-based match score,
-// shows ranked job cards, and allows the user to import a job into the tracker form.
+// It fetches external jobs from the backend, analyzes them based on user skills,
+// ranks the results, and explains why each job may or may not be suitable.
 
 // Remove HTML tags and normalize text for matching.
 function normalizeText(text = "") {
   return String(text)
     .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
     .toLowerCase()
     .trim();
 }
 
 // Escape text before inserting it into HTML.
-// This helps avoid rendering unwanted HTML from external job descriptions.
+// This prevents external job descriptions from being rendered as HTML.
 function escapeHtml(text = "") {
   return String(text)
     .replaceAll("&", "&amp;")
@@ -21,7 +22,7 @@ function escapeHtml(text = "") {
     .replaceAll("'", "&#039;");
 }
 
-// Convert the user's skill input into a clean array.
+// Convert user skill input into a clean array.
 // Example: "Java, SQL, Git" becomes ["java", "sql", "git"].
 function parseSkills(userSkills) {
   return String(userSkills)
@@ -30,45 +31,51 @@ function parseSkills(userSkills) {
     .filter(Boolean);
 }
 
-// Calculate a simple match score based on how many user skills appear in the job text.
-function calculateMatchScore(job, userSkills) {
+// Analyze how well a job matches the user's skills.
+function analyzeJobMatch(job, userSkills) {
   const skills = parseSkills(userSkills);
-
-  if (skills.length === 0) {
-    return 0;
-  }
 
   const jobText = normalizeText(
     `${job.title || ""} ${job.company_name || ""} ${job.location || ""} ${job.description || ""}`
   );
 
   const matchedSkills = skills.filter((skill) => jobText.includes(skill));
+  const missingSkills = skills.filter((skill) => !jobText.includes(skill));
 
-  return Math.round((matchedSkills.length / skills.length) * 100);
-}
+  let score = 0;
 
-// Create a short explanation for the match score.
-function getMatchExplanation(job, userSkills) {
-  const skills = parseSkills(userSkills);
-
-  if (skills.length === 0) {
-    return "Add your skills to get a better match explanation.";
+  if (skills.length > 0) {
+    score = Math.round((matchedSkills.length / skills.length) * 100);
   }
 
-  const jobText = normalizeText(
-    `${job.title || ""} ${job.company_name || ""} ${job.location || ""} ${job.description || ""}`
-  );
+  let level = "Low match";
+  let recommendation = "This job may be less relevant based on the entered skills.";
 
-  const matchedSkills = skills.filter((skill) => jobText.includes(skill));
-
-  if (matchedSkills.length === 0) {
-    return "No direct skill match was found, but the job may still be relevant.";
+  if (score >= 70) {
+    level = "Strong match";
+    recommendation = "This job looks highly relevant because many of your skills appear in the job description.";
+  } else if (score >= 40) {
+    level = "Medium match";
+    recommendation = "This job could be relevant, but some important skills are missing.";
+  } else if (score > 0) {
+    level = "Low match";
+    recommendation = "Only a few of your skills were found in this job description.";
+  } else if (skills.length === 0) {
+    level = "No skill profile";
+    recommendation = "Add your skills to receive a better AI-based job ranking.";
   }
 
-  return `Matched skills: ${matchedSkills.join(", ")}`;
+  return {
+    score,
+    level,
+    matchedSkills,
+    missingSkills,
+    recommendation
+  };
 }
 
-// Insert the selected job into the existing application form.
+// Insert a selected job into the existing application form.
+// This is optional, but it connects the AI Assistant with the Bewerbung Tracker.
 function addJobToTracker(job) {
   const openAddBtn = document.getElementById("openAddBtn");
 
@@ -97,7 +104,7 @@ function addJobToTracker(job) {
   }
 }
 
-// Render ranked job results in the page.
+// Render analyzed and ranked job results.
 function renderJobs(jobs, userSkills) {
   const resultsContainer = document.getElementById("jobResults");
   const statusBox = document.getElementById("jobSearchStatus");
@@ -113,21 +120,34 @@ function renderJobs(jobs, userSkills) {
     return;
   }
 
-  const rankedJobs = jobs
-    .map((job) => ({
-      ...job,
-      matchScore: calculateMatchScore(job, userSkills),
-      explanation: getMatchExplanation(job, userSkills)
-    }))
-    .sort((a, b) => b.matchScore - a.matchScore);
+  const analyzedJobs = jobs
+    .map((job) => {
+      const analysis = analyzeJobMatch(job, userSkills);
+
+      return {
+        ...job,
+        analysis
+      };
+    })
+    .sort((a, b) => b.analysis.score - a.analysis.score);
 
   if (statusBox) {
-    statusBox.textContent = `${rankedJobs.length} job result(s) found.`;
+    statusBox.textContent = `${analyzedJobs.length} job result(s) analyzed and ranked.`;
   }
 
-  rankedJobs.forEach((job) => {
+  analyzedJobs.forEach((job) => {
     const card = document.createElement("article");
     card.className = "job-card";
+
+    const matchedText =
+      job.analysis.matchedSkills.length > 0
+        ? job.analysis.matchedSkills.join(", ")
+        : "No direct skill match";
+
+    const missingText =
+      job.analysis.missingSkills.length > 0
+        ? job.analysis.missingSkills.join(", ")
+        : "No missing entered skills";
 
     card.innerHTML = `
       <div class="job-card__header">
@@ -139,10 +159,15 @@ function renderJobs(jobs, userSkills) {
           </p>
         </div>
 
-        <span class="job-card__score">${job.matchScore}% match</span>
+        <span class="job-card__score">${job.analysis.score}% match</span>
       </div>
 
-      <p class="job-card__explanation">${escapeHtml(job.explanation)}</p>
+      <div class="job-card__analysis">
+        <p><strong>AI assessment:</strong> ${escapeHtml(job.analysis.level)}</p>
+        <p><strong>Matched skills:</strong> ${escapeHtml(matchedText)}</p>
+        <p><strong>Missing skills:</strong> ${escapeHtml(missingText)}</p>
+        <p><strong>Recommendation:</strong> ${escapeHtml(job.analysis.recommendation)}</p>
+      </div>
 
       <div class="job-card__actions">
         <a class="btn btn--small" href="${escapeHtml(job.url || "#")}" target="_blank" rel="noopener noreferrer">
@@ -171,6 +196,11 @@ async function searchJobs() {
   const locationInput = document.getElementById("jobLocation");
   const skillsInput = document.getElementById("userSkills");
   const remoteCheckbox = document.getElementById("remoteOnly");
+
+  // Read the selected search scope from the dropdown.
+  // Possible values: "austria" or "europe".
+  const searchScopeInput = document.getElementById("searchScope");
+
   const statusBox = document.getElementById("jobSearchStatus");
   const resultsContainer = document.getElementById("jobResults");
 
@@ -179,18 +209,23 @@ async function searchJobs() {
   const skills = skillsInput?.value.trim() || "";
   const remote = remoteCheckbox?.checked || false;
 
+  // Default search scope is Austria if the dropdown is not found.
+  const scope = searchScopeInput?.value || "austria";
+
   if (statusBox) {
-    statusBox.textContent = "Searching external jobs...";
+    statusBox.textContent = "Searching external jobs and analyzing matches...";
   }
 
   if (resultsContainer) {
     resultsContainer.innerHTML = "";
   }
 
+  // Send keyword, location, remote option, and search scope to the backend.
   const params = new URLSearchParams({
     keyword,
     location,
-    remote: String(remote)
+    remote: String(remote),
+    scope
   });
 
   try {

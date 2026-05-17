@@ -50,7 +50,7 @@
         </div>
       </header>
 
-      <!-- Job search toolbar: user enters keyword, location, skills, and optional filters. -->
+      <!-- Job search toolbar: user enters keyword, location, scope, skills, and optional filters. -->
       <div class="toolbar">
         <div class="toolbar__group">
           <label class="sr-only" for="jobKeyword">Keyword</label>
@@ -72,6 +72,15 @@
           />
         </div>
 
+        <!-- Search scope selector: lets the user search only in Austria or across selected European countries. -->
+        <div class="toolbar__group">
+          <label class="sr-only" for="searchScope">Search scope</label>
+          <select class="toolbar__input" id="searchScope">
+            <option value="austria" selected>Austria</option>
+            <option value="europe">Europe</option>
+          </select>
+        </div>
+
         <div class="toolbar__group">
           <label class="sr-only" for="userSkills">Your skills</label>
           <input
@@ -86,7 +95,6 @@
           <input type="checkbox" id="remoteOnly" />
           Remote only
         </label>
-
 
         <button class="btn btn--primary" id="searchJobsBtn" type="button">
           Search Jobs
@@ -130,13 +138,13 @@
             <option value="rejected">Rejected</option>
           </select>
         </div>
-        <div class="toolbar__group">
-  <label class="sr-only" for="filterCompany">FilterCompany</label>
-  <select class="toolbar__input" id="filterCompany">
-    <option value="all" selected>All companies</option>
-  </select>
-</div>
 
+        <div class="toolbar__group">
+          <label class="sr-only" for="filterCompany">FilterCompany</label>
+          <select class="toolbar__input" id="filterCompany">
+            <option value="all" selected>All companies</option>
+          </select>
+        </div>
 
         <div class="toolbar__group">
           <label class="sr-only" for="sortBy">Sort</label>
