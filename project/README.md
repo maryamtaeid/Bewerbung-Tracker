@@ -629,7 +629,7 @@ The user can search external job offers, receive ranked recommendations, and dir
 
 ### Demo GIF
 
-![Demo Bewerbung Tracker](public/images/Animation.gif)
+![Demo  CareerPilot AI](public/images/Animation.gif)
 
 ### Screenshots
 
@@ -713,7 +713,7 @@ POST   /api/applications/export
 
 ## 🎓 Project Summary
 
-This project started as a browser-based Bewerbung Tracker for managing job applications.
+This project started as a browser-based  CareerPilot AI for managing job applications.
 
 It was extended with an AI-supported job search feature that uses an external API and a transparent skill-matching algorithm.
 

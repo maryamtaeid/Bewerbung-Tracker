@@ -1,5 +1,5 @@
 cat > README.md <<'EOF'
-# Bewerbung Tracker
+# CareerPilot AI
 
 A web application for managing job applications in one place.
 
